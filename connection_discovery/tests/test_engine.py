@@ -73,6 +73,14 @@ class DiscoveryTests(unittest.TestCase):
         a["facts"] = [f for f in a["facts"] if f["id"] != "rumor"]
         self.assertEqual(one(a, b), before)
 
+    def test_temporary_pause_without_guessing_a_return_date(self):
+        a, b = people("lin", "qiao")
+        b["policy"]["pause_new_until_resume"] = True
+        o = one(a, b)
+        self.assertEqual((o.decision, o.reason_code, o.timing.window), ("Defer", "await_resume", None))
+        self.assertFalse(any(o.preview_for.values()))
+        self.assertEqual(one(a, b, "2026-12-21").decision, "Skip")
+
     def test_real_new_goal_unlocks_an_exchange(self):
         a, b = people("lin", "tao")
         self.assertEqual(one(a, b).reason_code, "interest_only")

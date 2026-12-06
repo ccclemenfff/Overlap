@@ -1,0 +1,8 @@
+{
+  "name": "overlap-qa",
+  "private": true,
+  "devDependencies": {
+    "react": "19.3.0",
+    "react-test-renderer": "19.3.0"
+  }
+}

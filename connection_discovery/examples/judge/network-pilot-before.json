@@ -1,0 +1,241 @@
+{
+  "run_id": "synth-network",
+  "calls_attempted": 2,
+  "cases": [
+    {
+      "case_id": "pair-37e3d1565cb2ebf92e02ea22282a6d44",
+      "status": "abstain",
+      "judgment": {
+        "decision": "abstain",
+        "action": null,
+        "reason": "双方对试读路线的明确意愿冲突，无法提出此次行动。",
+        "a": {
+          "value": {
+            "assessment": "需要读者标出折页箭头跟丢处",
+            "ref": "a1",
+            "quote": "正在试印一张公园散步折页，想知道读者在哪个拐角跟丢箭头。"
+          },
+          "intent": {
+            "assessment": "愿意试读折页并标记一次跟丢处",
+            "ref": "a2",
+            "quote": "我愿意让人试读这张折页并标一次跟丢处"
+          },
+          "timing": {
+            "assessment": "今天午休在线进行",
+            "ref": "a2",
+            "quote": "今天午休本来要在线校一张样"
+          },
+          "burden": {
+            "assessment": "无需另开会",
+            "ref": "a2",
+            "quote": "不用另开会"
+          },
+          "feasibility": "conflict",
+          "unknowns": []
+        },
+        "b": {
+          "value": null,
+          "intent": {
+            "assessment": "只愿意回答出版年份，不愿试读路线或看样稿",
+            "ref": "b2",
+            "quote": "我只愿意回答出版年份的问题，这次不试读路线，也不看样稿。"
+          },
+          "timing": {
+            "assessment": "今天午休在线",
+            "ref": "b2",
+            "quote": "今天午休在线"
+          },
+          "burden": {
+            "assessment": "仅回答出版年份问题",
+            "ref": "b2",
+            "quote": "我只愿意回答出版年份的问题"
+          },
+          "feasibility": "conflict",
+          "unknowns": [
+            "未有证据表明对方愿意提供路线试读反馈"
+          ]
+        }
+      },
+      "citations": {
+        "a1": {
+          "owner": "paper",
+          "version": "v1",
+          "item_id": "fact",
+          "source_ref": "quote.1"
+        },
+        "a2": {
+          "owner": "paper",
+          "version": "v1",
+          "item_id": "invite",
+          "source_ref": "quote.2"
+        },
+        "b2": {
+          "owner": "archive",
+          "version": "v1",
+          "item_id": "invite",
+          "source_ref": "quote.2"
+        }
+      }
+    },
+    {
+      "case_id": "pair-01717414cac3126a4fa1188b9bd376fc",
+      "status": "propose",
+      "judgment": {
+        "decision": "propose",
+        "action": "今天午休互相试读一张路线图/折页，各自标出跟丢或迷路的位置并回给作者",
+        "reason": "双方均有具体价值、明确意愿、当日时机与无需额外安排的投入，且行动可直接衔接",
+        "a": {
+          "value": {
+            "assessment": "fact：需要发现读者在公园散步折页哪个拐角跟丢箭头",
+            "ref": "a1",
+            "quote": "想知道读者在哪个拐角跟丢箭头"
+          },
+          "intent": {
+            "assessment": "intent：愿意让人试读并标一次跟丢处",
+            "ref": "a2",
+            "quote": "我愿意让人试读这张折页并标一次跟丢处"
+          },
+          "timing": {
+            "assessment": "timing：今天午休进行",
+            "ref": "a2",
+            "quote": "今天午休本来要在线校一张样"
+          },
+          "burden": {
+            "assessment": "burden：无需另开会",
+            "ref": "a2",
+            "quote": "不用另开会"
+          },
+          "feasibility": "supported",
+          "unknowns": []
+        },
+        "b": {
+          "value": {
+            "assessment": "fact：需要比较声音指引和纸面的误读",
+            "ref": "b1",
+            "quote": "想比较声音指引和纸面的误读"
+          },
+          "intent": {
+            "assessment": "intent：愿意顺手读已有路线图并回报迷路位置",
+            "ref": "b2",
+            "quote": "愿意顺手读一张已有路线图，把迷路的位置回给作者"
+          },
+          "timing": {
+            "assessment": "timing：今天午休进行指路测试",
+            "ref": "b2",
+            "quote": "今天午休在线做指路测试"
+          },
+          "burden": {
+            "assessment": "burden：无需另约",
+            "ref": "b2",
+            "quote": "不另约"
+          },
+          "feasibility": "supported",
+          "unknowns": []
+        }
+      },
+      "citations": {
+        "a1": {
+          "owner": "paper",
+          "version": "v1",
+          "item_id": "fact",
+          "source_ref": "quote.1"
+        },
+        "a2": {
+          "owner": "paper",
+          "version": "v1",
+          "item_id": "invite",
+          "source_ref": "quote.2"
+        },
+        "b1": {
+          "owner": "audio",
+          "version": "v1",
+          "item_id": "fact",
+          "source_ref": "quote.1"
+        },
+        "b2": {
+          "owner": "audio",
+          "version": "v1",
+          "item_id": "invite",
+          "source_ref": "quote.2"
+        }
+      }
+    }
+  ],
+  "trigger": "paper",
+  "candidates": [
+    {
+      "case_id": "pair-37e3d1565cb2ebf92e02ea22282a6d44",
+      "peer": "archive",
+      "similarity": 0.63929,
+      "evidence_ids": [
+        [
+          "fact",
+          "invite"
+        ],
+        [
+          "fact",
+          "invite"
+        ]
+      ]
+    },
+    {
+      "case_id": "pair-01717414cac3126a4fa1188b9bd376fc",
+      "peer": "audio",
+      "similarity": 0.62521,
+      "evidence_ids": [
+        [
+          "fact",
+          "invite"
+        ],
+        [
+          "fact",
+          "invite"
+        ]
+      ]
+    }
+  ],
+  "metrics": {
+    "snapshot_accounts": 4,
+    "rows_scanned": 3,
+    "scan_truncated": false,
+    "embeddings": 3,
+    "comparisons": 2,
+    "unique_peers_scored": 2,
+    "message_bytes_submitted": 7132,
+    "completion_token_ceiling": 3200
+  },
+  "research_transport": "Codex CLI synthetic blind evaluation and local quote validation",
+  "codex_turn_usage": [
+    {
+      "input_tokens": 15404,
+      "cached_input_tokens": 8192,
+      "output_tokens": 567,
+      "reasoning_output_tokens": 229
+    },
+    {
+      "input_tokens": 15412,
+      "cached_input_tokens": 8192,
+      "output_tokens": 604,
+      "reasoning_output_tokens": 207
+    }
+  ],
+  "event_types": [
+    [
+      "agent_message",
+      "error",
+      "none"
+    ],
+    [
+      "agent_message",
+      "error",
+      "none"
+    ]
+  ],
+  "human_review": {
+    "archive": "abstention_supported",
+    "audio": "return_for_revision",
+    "reason": "折页作者同意把自己的材料交给人试读；生成的行动却要求双方各自标记并回给对方，新增了一方未作出的承诺。",
+    "prompt_version": "before explicit role check",
+    "attempts": "两份合成材料各评审一次；调试时另有两次 CLI 调用，其输出未采用。"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case": "H2",
+  "message_sha256": "d1a5a5f3a5bbd38b36faca59b55d173982d111cb95d23af56ca79fe7d699fffb",
+  "reply": "{\n  \"decision\": \"abstain\",\n  \"action\": null,\n  \"reason\": \"B 只确认今天下午在摊上（b2），A 还不知道哪天能出门，也没打算用手机传图（a2）。双方的当面时间无法确认。\",\n  \"a\": {\n    \"value\": {\n      \"assessment\": \"想知道旧门合页照片里那片弯铜在修锁行里叫什么。\",\n      \"ref\": \"a1\",\n      \"quote\": \"我拍的几张旧门合页特写里都有一片弯铜，正想看看修锁的人管这片叫什么。\"\n    },\n    \"intent\": {\n      \"assessment\": \"明确愿意带照片到摊上请教，前提是摊主还在老街。\",\n      \"ref\": \"a2\",\n      \"quote\": \"只要摊主还在老街，我就愿意拿着照片过去请教。\"\n    },\n    \"timing\": null,\n    \"burden\": {\n      \"assessment\": \"已有照片，但需要亲自出门到摊上；没打算用手机传图。\",\n      \"ref\": \"a2\",\n      \"quote\": \"只要摊主还在老街，我就愿意拿着照片过去请教。要等家里确定哪天搬东西，我现在还不知道自己哪天能出门，也没打算用手机传图。\"\n    },\n    \"feasibility\": \"unknown\",\n    \"unknowns\": [\"家里搬东西的日期未定，不知道今天下午能否到摊上，也不知道是否需要改动家里的安排。\"]\n  },\n  \"b\": {\n    \"value\": {\n      \"assessment\": \"照片可提供整理旧五金叫法时缺少的门合页实例。\",\n      \"ref\": \"b1\",\n      \"quote\": \"我在修锁摊帮忙，整理旧五金叫法时正缺门合页的实例。\"\n    },\n    \"intent\": {\n      \"assessment\": \"明确愿意当面看来人带来的一张合页照片，并告诉来人那片的旧叫法。\",\n      \"ref\": \"b2\",\n      \"quote\": \"愿意当面看一张合页照片，告诉来人那片的旧叫法\"\n    },\n    \"timing\": {\n      \"assessment\": \"今天下午在摊上，正好要整理标签；只有今天下午的在摊时间得到确认。\",\n      \"ref\": \"b2\",\n      \"quote\": \"今天下午我在摊上，本来就要整理标签。愿意当面看一张合页照片，告诉来人那片的旧叫法；明天以后不在这里出摊。\"\n    },\n    \"burden\": {\n      \"assessment\": \"在原有摊上安排中看一张照片并当面答复一次，无需另行出门、改期或持续跟进。\",\n      \"ref\": \"b2\",\n      \"quote\": \"今天下午我在摊上，本来就要整理标签。愿意当面看一张合页照片，告诉来人那片的旧叫法\"\n    },\n    \"feasibility\": \"supported\",\n    \"unknowns\": []\n  }\n}",
+  "cli_item_types": [
+    "agent_message",
+    "error"
+  ],
+  "usage": [
+    {
+      "input_tokens": 15563,
+      "cached_input_tokens": 0,
+      "output_tokens": 760,
+      "reasoning_output_tokens": 39
+    }
+  ]
+}

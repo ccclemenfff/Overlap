@@ -1,0 +1,236 @@
+{
+  "population": "cohort.json",
+  "as_of": "2026-12-06",
+  "experiments": [
+    {
+      "budget": {
+        "rows": 200,
+        "candidates": 40,
+        "offset": 0
+      },
+      "result": {
+        "indexed_postings": 20,
+        "buckets": 16,
+        "exhaustive_pairs": 45,
+        "shadow_unique_pairs": 6,
+        "per_trigger": [
+          {
+            "owner": "bei",
+            "rows_scanned": 0,
+            "stop": "exhausted",
+            "candidates": 0,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "chen",
+            "rows_scanned": 3,
+            "stop": "exhausted",
+            "candidates": 2,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "han",
+            "rows_scanned": 2,
+            "stop": "exhausted",
+            "candidates": 1,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "jiang",
+            "rows_scanned": 2,
+            "stop": "exhausted",
+            "candidates": 1,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "lin",
+            "rows_scanned": 6,
+            "stop": "exhausted",
+            "candidates": 3,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "qiao",
+            "rows_scanned": 2,
+            "stop": "exhausted",
+            "candidates": 1,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "rong",
+            "rows_scanned": 3,
+            "stop": "exhausted",
+            "candidates": 2,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "tao",
+            "rows_scanned": 0,
+            "stop": "exhausted",
+            "candidates": 0,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "xu",
+            "rows_scanned": 3,
+            "stop": "exhausted",
+            "candidates": 2,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "yun",
+            "rows_scanned": 0,
+            "stop": "exhausted",
+            "candidates": 0,
+            "missed_from_this_trigger": 0
+          }
+        ],
+        "rows_scanned": 21,
+        "pair_evaluations": 12,
+        "baseline_decisions": {
+          "Defer": 1,
+          "Recommend": 5
+        },
+        "shadow_decisions": {
+          "Defer": 1,
+          "Recommend": 5
+        },
+        "missed": [],
+        "unexpected": []
+      }
+    },
+    {
+      "budget": {
+        "rows": 1,
+        "candidates": 1,
+        "offset": 0
+      },
+      "result": {
+        "indexed_postings": 20,
+        "buckets": 16,
+        "exhaustive_pairs": 45,
+        "shadow_unique_pairs": 3,
+        "per_trigger": [
+          {
+            "owner": "bei",
+            "rows_scanned": 0,
+            "stop": "exhausted",
+            "candidates": 0,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "chen",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 1,
+            "missed_from_this_trigger": 1
+          },
+          {
+            "owner": "han",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 0,
+            "missed_from_this_trigger": 1
+          },
+          {
+            "owner": "jiang",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 0,
+            "missed_from_this_trigger": 1
+          },
+          {
+            "owner": "lin",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 1,
+            "missed_from_this_trigger": 2
+          },
+          {
+            "owner": "qiao",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 1,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "rong",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 1,
+            "missed_from_this_trigger": 1
+          },
+          {
+            "owner": "tao",
+            "rows_scanned": 0,
+            "stop": "exhausted",
+            "candidates": 0,
+            "missed_from_this_trigger": 0
+          },
+          {
+            "owner": "xu",
+            "rows_scanned": 1,
+            "stop": "row_budget",
+            "candidates": 1,
+            "missed_from_this_trigger": 1
+          },
+          {
+            "owner": "yun",
+            "rows_scanned": 0,
+            "stop": "exhausted",
+            "candidates": 0,
+            "missed_from_this_trigger": 0
+          }
+        ],
+        "rows_scanned": 7,
+        "pair_evaluations": 5,
+        "baseline_decisions": {
+          "Defer": 1,
+          "Recommend": 5
+        },
+        "shadow_decisions": {
+          "Recommend": 3
+        },
+        "missed": [
+          {
+            "users": [
+              "chen",
+              "rong"
+            ],
+            "scene": "discussion",
+            "opportunity_id": "1f4c64d1e80b50ef37b24b79",
+            "decision": "Recommend",
+            "reason_code": "supported_now",
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          },
+          {
+            "users": [
+              "han",
+              "xu"
+            ],
+            "scene": "activity",
+            "opportunity_id": "8382e77860acb4e79c465044",
+            "decision": "Defer",
+            "reason_code": "future_window",
+            "start": "2026-12-11",
+            "end": "2026-12-20"
+          },
+          {
+            "users": [
+              "jiang",
+              "lin"
+            ],
+            "scene": "reconnection",
+            "opportunity_id": "93bb8112c94c49e342a2a31b",
+            "decision": "Recommend",
+            "reason_code": "supported_now",
+            "start": "2026-12-01",
+            "end": "2026-12-14"
+          }
+        ],
+        "unexpected": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Overlap · 参与者内测</title>
+  <link rel="stylesheet" href="pilot.css">
+  <script type="module" src="pilot.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Overlap</h1><button id="exit" hidden>退出账户</button></header>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <form id="login">
+      <h2>进入我的内测账户</h2>
+      <label id="lan" hidden><input type="checkbox" id="fictional">局域网 HTTP 彩排。仅使用本场虚构材料和专用测试凭证。</label>
+      <label>个人入场凭证<input id="key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+      <p>向组织者领取自己的凭证。关闭或刷新页面后，需要再次输入。</p>
+      <button type="submit">进入</button>
+    </form>
+    <div id="account" hidden>
+      <section>
+        <h2>我的个人描述</h2>
+        <div id="profile"></div>
+        <button id="start">导入我的材料</button>
+      </section>
+      <section id="editor" hidden>
+        <h2>检查我的材料</h2>
+        <label>材料类型<select id="kind"><option value="external_profile">关于我的一段描述</option><option value="report">完整个人上下文报告</option></select></label>
+        <label>从手机选择<input id="file" type="file" accept=".txt,.md,.markdown,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+        <div id="photo" hidden>
+          <img id="localImage" alt="本机预览所选图片">
+          <button id="ocr">同意发送这张图片给服务识别文字</button>
+        </div>
+        <label>想交给 Agent 的文字<textarea id="material" rows="6" placeholder="可以只写一句，也可以修改识别结果、删去昵称和无关内容。"></textarea></label>
+        <button id="preview">同意读取以上文字，逐句核对</button>
+        <button id="cancel">取消导入</button>
+      </section>
+      <section id="review" hidden>
+        <h2>选择要保存的句子</h2>
+        <p>勾选自己认可的内容。保存到自己的画像后，匹配和对外展示仍需分别授权。</p>
+        <div id="lines"></div>
+        <button id="save" disabled>保存所选句子</button>
+        <button id="discard">放弃草稿</button>
+      </section>
+      <section><details id="campusSetup"><summary>核对我的校园生活交集</summary>
+        <p>选择你已经核对的句子，填写自己原本的安排。地点和时段只交给服务核对，你可以另外选择允许对方看到的话。</p>
+        <div id="campusForms"></div>
+      </details></section>
+      <section><details><summary>单独填写本周活动意愿</summary><p>愿意和别人一起做事时，可以分别填写已有活动、近期意愿和可展示的措辞。每项都可跳过或撤回。</p><div id="choices"></div></details></section>
+      <section><h2>我的连接机会</h2><div id="cards"></div><button id="refresh">刷新机会</button></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 
 from .policy import Grant, validate_value
+from . import participant_feedback, reevaluation
 
 
 SCHEMA = """
@@ -41,6 +42,21 @@ CREATE TABLE IF NOT EXISTS dependencies(
     PRIMARY KEY(opportunity,grant_id)
 );
 CREATE INDEX IF NOT EXISTS by_grant ON dependencies(grant_id);
+CREATE TABLE IF NOT EXISTS item_previews(
+    grant_id TEXT PRIMARY KEY REFERENCES grants(id), revision INTEGER NOT NULL, text TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS offer_evidence(
+    opportunity TEXT PRIMARY KEY REFERENCES opportunities(id), signature TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS model_reviews(
+    id TEXT PRIMARY KEY, day TEXT NOT NULL, case_id TEXT NOT NULL,
+    a TEXT NOT NULL REFERENCES users(id), b TEXT NOT NULL REFERENCES users(id),
+    item_ids TEXT NOT NULL, processor TEXT NOT NULL, evidence_signature TEXT NOT NULL,
+    approved_a INTEGER NOT NULL DEFAULT 0, approved_b INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'open', receipt TEXT,
+    opportunity TEXT UNIQUE REFERENCES opportunities(id),
+    UNIQUE(day,case_id,processor), CHECK(a<>b)
+);
 """
 
 
@@ -50,19 +66,26 @@ def utcnow():
 
 class Store:
     def __init__(self, path, clock=utcnow):
+        from .agent_host import ParticipantAgent
+        from . import campus
         self.path = path
         self.clock = clock
         with self.tx() as db:
             db.executescript(SCHEMA)
+        self.agent = ParticipantAgent(path, clock)
+        with self.tx() as db:
+            reevaluation.install(db)
+            participant_feedback.install(db)
+            campus.install(db)
 
     @contextmanager
-    def tx(self):
+    def tx(self, *, write=True):
         db = sqlite3.connect(self.path, timeout=15, isolation_level=None)
         db.row_factory = sqlite3.Row
         try:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("PRAGMA secure_delete=ON")
-            db.execute("BEGIN IMMEDIATE")
+            db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield db
             db.commit()
         finally:
@@ -94,7 +117,12 @@ class Store:
             db.execute("UPDATE grants SET status='revoked',revoked_at=? WHERE id=?",
                        (self.clock().isoformat(), gid))
             invalidate(db, gid)
-            if row["purpose"] == "import_context":
+            if row["source"] == "agent_report":
+                self.agent.withdraw_report(db, owner, row["field"])
+            elif row["source"] == "campus_routine" and row["permission"] == "matching":
+                from .campus import retire
+                retire(db, owner, row["field"], self.clock().isoformat())
+            elif row["purpose"] == "import_context":
                 db.execute("DELETE FROM data WHERE owner=? AND source=? AND field=?",
                            (owner, row["source"], row["field"]))
 

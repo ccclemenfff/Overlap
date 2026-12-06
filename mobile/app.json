@@ -10,6 +10,6 @@
     "backgroundColor": "#FAF7F0",
     "ios": { "bundleIdentifier": "app.overlap.mobile", "supportsTablet": false },
     "android": { "package": "app.overlap.mobile", "softwareKeyboardLayoutMode": "resize", "allowBackup": false },
-    "plugins": ["expo-router", "expo-sqlite"]
+    "plugins": ["expo-router", "expo-sqlite", "./plugins/loopback"]
   }
 }

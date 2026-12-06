@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-09",
+  "confirmed_on": "2026-12-08",
+  "window": {"start": "2026-12-09", "end": "2026-12-11"},
+  "channel": "online",
+  "matching_scope": "虚构本人仅允许把下列 read 与 match 同为 true 的单条事实和本次邀约用于本地匹配。未批准对外摘要。",
+  "people": [
+    {
+      "owner": "su-he",
+      "role": "help_offer",
+      "invitation": "这三天可以线上约一次，帮忙辨认老照片上街道的位置。",
+      "facts": [
+        {"id": "landmark", "key": "street-location", "detail": "愿意根据街景照片里的门牌和店铺招牌，帮人查出拍的是哪条老街。", "read": true, "match": true},
+        {"id": "spare-copy", "key": "street-location", "detail": "我会保留试扫原图和修改记录，让人以后可以撤回修复步骤。", "read": true, "match": false}
+      ]
+    },
+    {
+      "owner": "lu-fan",
+      "role": "help_offer",
+      "invitation": "这三天可以约一次线上答疑，教人给相册做一个合身的盒子。",
+      "facts": [
+        {"id": "album-box", "key": "archival-box", "detail": "愿意陪人量旧相册的厚度，按尺寸裁一只收纳纸盒，避免书脊受压。", "read": true, "match": true}
+      ]
+    },
+    {
+      "owner": "yu-tong",
+      "role": "help_offer",
+      "invitation": "这三天愿意约一次线上通话，教人确认印出来的照片尺寸。",
+      "facts": [
+        {"id": "print-size", "key": "print-dimensions", "detail": "能演示怎样用直尺校验打印出来的试样，让照片正好装进指定尺寸的相框。", "read": true, "match": true}
+      ]
+    },
+    {
+      "owner": "luo-yi",
+      "role": "need",
+      "invitation": "这三天愿意在线上约一次，为一张街景找出拍摄地点。",
+      "facts": [
+        {"id": "street", "key": "locate-old-shop", "detail": "想认出旧街景照片里的那家钟表铺在什么地方，以便在地图上标出来。", "read": true, "match": true},
+        {"id": "scan-question", "key": "locate-old-shop", "detail": "想请教怎么留一张街景试扫的未修版本，以后还能重新处理。", "read": true, "match": false}
+      ]
+    },
+    {
+      "owner": "an-ke",
+      "role": "need",
+      "invitation": "这三天可以约一次线上请教，商量怎么排家史小册子的目录。",
+      "facts": [
+        {"id": "book-order", "key": "album-chronology", "detail": "手里有三本旧相册，想按拍摄年份给小册子排目录，弄不清几张照片谁早谁晚。", "read": true, "match": true}
+      ]
+    },
+    {
+      "owner": "xu-shan",
+      "role": "need",
+      "invitation": "这三天愿意在线上请教一次，选定合适的纸张尺寸。",
+      "facts": [
+        {"id": "paper-size", "key": "frame-paper", "detail": "想把街景印出来装进祖父的木相框，请人帮我按内框尺寸选纸张。", "read": true, "match": true}
+      ]
+    }
+  ]
+}

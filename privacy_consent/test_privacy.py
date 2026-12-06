@@ -83,6 +83,12 @@ class PrivacyTests(unittest.TestCase):
             expected = {"id": self.oid, "your_side": side, "state": state}
             if state in {"Pending", "Accepted by A", "Accepted by B", "Mutual Accepted"}:
                 expected["summary"] = SUMMARIES[summary]
+                expected["explanation"] = {
+                    "scene": "activity", "action": "利用双方已有的活动计划结伴参加",
+                    "own_evidence": [{"id": "activity", "role": "activity", "topic": "阅读"}],
+                    "own_window": {"start": "2026-12-06", "end": "2026-12-13"},
+                    "why_now": "双方确认的邀请均在有效期内。",
+                    "disclosure": "对方仅可看到你批准的预览。双方接受后才展示已授权的介绍字段。"}
             if state == "Mutual Accepted":
                 expected["introduction"] = contact
             self.assertEqual(self.http(user, "GET", self.path).json(), expected)

@@ -1,0 +1,695 @@
+{
+  "case": "controls",
+  "model": "Xenova/bge-small-zh-v1.5",
+  "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "runtime": {
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6",
+    "tokenizers": "0.21.4"
+  },
+  "eligible_text_sha256": "83a22fc20992a1e2e39daa77016fd5de3bbc8f9204a07cd12bbf5e13da0da85e",
+  "day": "2026-12-09",
+  "top_k": 2,
+  "scan_limit": 6,
+  "eligible_people": 12,
+  "comparisons": 72,
+  "exact_key_candidates": {
+    "cheng-ye": [],
+    "gu-qiao": [],
+    "fan-ning": [],
+    "wen-qi": [],
+    "mo-zi": [],
+    "ma-yu": [],
+    "ji-wei": [],
+    "li-qin": [],
+    "nan-ke": [],
+    "du-he": [],
+    "su-yi": [],
+    "lu-xian": []
+  },
+  "exact_key_hits": 0,
+  "top1_hits": 10,
+  "top2_hits": 12,
+  "queries": 12,
+  "mrr": 0.916667,
+  "expected_ranks": {
+    "gu-qiao": 2,
+    "cheng-ye": 2,
+    "wen-qi": 1,
+    "fan-ning": 1,
+    "ma-yu": 1,
+    "mo-zi": 1,
+    "li-qin": 1,
+    "ji-wei": 1,
+    "du-he": 1,
+    "nan-ke": 1,
+    "lu-xian": 1,
+    "su-yi": 1
+  },
+  "rankings": {
+    "cheng-ye": [
+      {
+        "owner": "wen-qi",
+        "cosine": 0.592919
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.575113
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.535792
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.519695
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.463542
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.447783
+      }
+    ],
+    "gu-qiao": [
+      {
+        "owner": "mo-zi",
+        "cosine": 0.605714
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.598058
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.568576
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.563783
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.535163
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.494077
+      }
+    ],
+    "fan-ning": [
+      {
+        "owner": "wen-qi",
+        "cosine": 0.722881
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.603734
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.56143
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.555891
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.549885
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.479101
+      }
+    ],
+    "wen-qi": [
+      {
+        "owner": "fan-ning",
+        "cosine": 0.707791
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.573666
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.570967
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.518287
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.502545
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.47237
+      }
+    ],
+    "mo-zi": [
+      {
+        "owner": "ma-yu",
+        "cosine": 0.753962
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.575892
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.483736
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.472336
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.449697
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.418081
+      }
+    ],
+    "ma-yu": [
+      {
+        "owner": "mo-zi",
+        "cosine": 0.738148
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.456588
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.423348
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.391857
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.374487
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.356395
+      }
+    ],
+    "ji-wei": [
+      {
+        "owner": "li-qin",
+        "cosine": 0.71109
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.562504
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.524401
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.520663
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.487587
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.392647
+      }
+    ],
+    "li-qin": [
+      {
+        "owner": "ji-wei",
+        "cosine": 0.700976
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.543341
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.537632
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.477152
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.453191
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.405406
+      }
+    ],
+    "nan-ke": [
+      {
+        "owner": "du-he",
+        "cosine": 0.717549
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.585447
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.48227
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.479085
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.470161
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.375253
+      }
+    ],
+    "du-he": [
+      {
+        "owner": "nan-ke",
+        "cosine": 0.725455
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.600909
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.522249
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.496754
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.49153
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.435096
+      }
+    ],
+    "su-yi": [
+      {
+        "owner": "lu-xian",
+        "cosine": 0.768473
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.554362
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.553607
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.518811
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.511073
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.394358
+      }
+    ],
+    "lu-xian": [
+      {
+        "owner": "su-yi",
+        "cosine": 0.751464
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.558796
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.540671
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.520785
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.477779
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.460238
+      }
+    ]
+  },
+  "lexical_expected_ranks": {
+    "gu-qiao": 1,
+    "cheng-ye": 1,
+    "wen-qi": 1,
+    "fan-ning": 1,
+    "ma-yu": 1,
+    "mo-zi": 1,
+    "li-qin": 1,
+    "ji-wei": 2,
+    "du-he": 1,
+    "nan-ke": 1,
+    "lu-xian": 1,
+    "su-yi": 1
+  },
+  "lexical_rankings": {
+    "cheng-ye": [
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.072297
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.013637
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.012811
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.012482
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.012314
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.010716
+      }
+    ],
+    "gu-qiao": [
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.072297
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.042026
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.030269
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.024214
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.012322
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.002888
+      }
+    ],
+    "fan-ning": [
+      {
+        "owner": "wen-qi",
+        "cosine": 0.041499
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.028604
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.018159
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.003727
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.003117
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.002888
+      }
+    ],
+    "wen-qi": [
+      {
+        "owner": "fan-ning",
+        "cosine": 0.041499
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.015494
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.012737
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.012628
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.012482
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.011789
+      }
+    ],
+    "mo-zi": [
+      {
+        "owner": "ma-yu",
+        "cosine": 0.088064
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.030269
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.012737
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.010935
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.003538
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.0034
+      }
+    ],
+    "ma-yu": [
+      {
+        "owner": "mo-zi",
+        "cosine": 0.088064
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.028604
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.02692
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.013637
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.003418
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.0
+      }
+    ],
+    "ji-wei": [
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.042026
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.019248
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.018501
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.011789
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.0
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.0
+      }
+    ],
+    "li-qin": [
+      {
+        "owner": "ji-wei",
+        "cosine": 0.019248
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.012811
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.003727
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.003717
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.003538
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.003507
+      }
+    ],
+    "nan-ke": [
+      {
+        "owner": "du-he",
+        "cosine": 0.074007
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.015494
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.012322
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.003717
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.003418
+      },
+      {
+        "owner": "lu-xian",
+        "cosine": 0.003109
+      }
+    ],
+    "du-he": [
+      {
+        "owner": "nan-ke",
+        "cosine": 0.074007
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.018501
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.018159
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.012314
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.0034
+      },
+      {
+        "owner": "su-yi",
+        "cosine": 0.003371
+      }
+    ],
+    "su-yi": [
+      {
+        "owner": "lu-xian",
+        "cosine": 0.087336
+      },
+      {
+        "owner": "ma-yu",
+        "cosine": 0.02692
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.024214
+      },
+      {
+        "owner": "wen-qi",
+        "cosine": 0.012628
+      },
+      {
+        "owner": "li-qin",
+        "cosine": 0.003507
+      },
+      {
+        "owner": "du-he",
+        "cosine": 0.003371
+      }
+    ],
+    "lu-xian": [
+      {
+        "owner": "su-yi",
+        "cosine": 0.087336
+      },
+      {
+        "owner": "mo-zi",
+        "cosine": 0.010935
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.010716
+      },
+      {
+        "owner": "fan-ning",
+        "cosine": 0.003117
+      },
+      {
+        "owner": "nan-ke",
+        "cosine": 0.003109
+      },
+      {
+        "owner": "ji-wei",
+        "cosine": 0.0
+      }
+    ]
+  },
+  "unaligned_target_v1": {
+    "decision": "Skip",
+    "reason": "no_basis"
+  }
+}

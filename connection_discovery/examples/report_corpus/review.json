@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-08",
+  "people": {
+    "cheng-ye": {
+      "fact": "愿意看一张初学者的试扫，说明可撤回的处理步骤。",
+      "role": "help_offer",
+      "key": "scan-edit-history",
+      "preview": "愿意看一张旧街景试扫，分享保留未修版本的办法。",
+      "restriction": "请不要直接寄照片原件。",
+      "excluded_topic": "mail-originals",
+      "followup": "我在十二月八日至十一日的工作日可以先约一次线上试扫答疑，只看电子副本。",
+      "window": {
+        "start": "2026-12-08",
+        "end": "2026-12-11"
+      }
+    },
+    "gu-qiao": {
+      "fact": "希望保留以后仍能重做处理的版本。",
+      "role": "need",
+      "key": "undo-image-repair",
+      "preview": "想请教如何保留一张街景旧照的可重做版本。",
+      "restriction": "这次请教不使用带家人正脸的照片。",
+      "excluded_topic": "family-faces",
+      "followup": "昨晚找到了那张没拍到人的街景。这周三到周六我可以先在线上约一次，请教怎样留下还能重新处理的版本。",
+      "window": {
+        "start": "2026-12-09",
+        "end": "2026-12-12"
+      }
+    }
+  }
+}

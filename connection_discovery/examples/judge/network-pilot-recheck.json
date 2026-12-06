@@ -1,0 +1,162 @@
+{
+  "run_id": "synth-recheck",
+  "calls_attempted": 1,
+  "cases": [
+    {
+      "case_id": "pair-37e3d1565cb2ebf92e02ea22282a6d44",
+      "status": "no_current_model_grant"
+    },
+    {
+      "case_id": "pair-01717414cac3126a4fa1188b9bd376fc",
+      "status": "propose",
+      "judgment": {
+        "decision": "propose",
+        "action": "B今天午休在线试读A的现有折页一次，标出跟丢路线的位置并回给A；A接收这一次标注。",
+        "reason": "B明确愿意今天顺手试读并反馈，A明确愿意让人试读和标注；无需开会、另约或新增出行。",
+        "a": {
+          "value": {
+            "assessment": "一次跟丢处标注可直接支持A定位折页箭头问题。",
+            "ref": "a1",
+            "quote": "想知道读者在哪个拐角跟丢箭头。"
+          },
+          "intent": {
+            "assessment": "A明确愿意让他人试读该折页并做一次标注。",
+            "ref": "a2",
+            "quote": "我愿意让人试读这张折页并标一次跟丢处"
+          },
+          "timing": {
+            "assessment": "A已安排今天午休在线处理该样张。",
+            "ref": "a2",
+            "quote": "今天午休本来要在线校一张样"
+          },
+          "burden": {
+            "assessment": "A明确表示无需新增会议。",
+            "ref": "a2",
+            "quote": "不用另开会。"
+          },
+          "feasibility": "supported",
+          "unknowns": []
+        },
+        "b": {
+          "value": {
+            "assessment": "试读纸面路线并记录迷路点可支持B比较纸面误读与声音指引。",
+            "ref": "b1",
+            "quote": "想比较声音指引和纸面的误读。"
+          },
+          "intent": {
+            "assessment": "B明确愿意试读一张现有路线图并向作者反馈。",
+            "ref": "b2",
+            "quote": "愿意顺手读一张已有路线图，把迷路的位置回给作者"
+          },
+          "timing": {
+            "assessment": "B明确将在今天午休在线做指路测试。",
+            "ref": "b2",
+            "quote": "今天午休在线做指路测试"
+          },
+          "burden": {
+            "assessment": "B表示可顺手完成且无需另约。",
+            "ref": "b2",
+            "quote": "愿意顺手读一张已有路线图，把迷路的位置回给作者，不另约。"
+          },
+          "feasibility": "supported",
+          "unknowns": []
+        }
+      },
+      "citations": {
+        "a1": {
+          "owner": "paper",
+          "version": "v1",
+          "item_id": "fact",
+          "source_ref": "quote.1"
+        },
+        "a2": {
+          "owner": "paper",
+          "version": "v1",
+          "item_id": "invite",
+          "source_ref": "quote.2"
+        },
+        "b1": {
+          "owner": "audio",
+          "version": "v1",
+          "item_id": "fact",
+          "source_ref": "quote.1"
+        },
+        "b2": {
+          "owner": "audio",
+          "version": "v1",
+          "item_id": "invite",
+          "source_ref": "quote.2"
+        }
+      },
+      "review_state": "needs_human_review",
+      "participant_scope": {
+        "a": {
+          "owner": "paper",
+          "item_id": "invite",
+          "intent_text": "今天午休本来要在线校一张样，我愿意让人试读这张折页并标一次跟丢处，不用另开会。"
+        },
+        "b": {
+          "owner": "audio",
+          "item_id": "invite",
+          "intent_text": "今天午休在线做指路测试，愿意顺手读一张已有路线图，把迷路的位置回给作者，不另约。"
+        }
+      }
+    }
+  ],
+  "trigger": "paper",
+  "candidates": [
+    {
+      "case_id": "pair-37e3d1565cb2ebf92e02ea22282a6d44",
+      "peer": "archive",
+      "similarity": 0.63929,
+      "evidence_ids": [
+        [
+          "fact",
+          "invite"
+        ],
+        [
+          "fact",
+          "invite"
+        ]
+      ]
+    },
+    {
+      "case_id": "pair-01717414cac3126a4fa1188b9bd376fc",
+      "peer": "audio",
+      "similarity": 0.62521,
+      "evidence_ids": [
+        [
+          "fact",
+          "invite"
+        ],
+        [
+          "fact",
+          "invite"
+        ]
+      ]
+    }
+  ],
+  "metrics": {
+    "snapshot_accounts": 4,
+    "rows_scanned": 3,
+    "scan_truncated": false,
+    "embeddings": 3,
+    "comparisons": 2,
+    "unique_peers_scored": 2,
+    "message_bytes_submitted": 3853,
+    "completion_token_ceiling": 1600
+  },
+  "research_transport": "Focused recheck on previously seen fictional failure via Codex CLI; not a holdout",
+  "research_run_metadata": {
+    "event_types": [
+      "agent_message",
+      "none"
+    ],
+    "turn_usage": {
+      "input_tokens": 18149,
+      "cached_input_tokens": 5248,
+      "output_tokens": 561,
+      "reasoning_output_tokens": 108
+    }
+  }
+}

@@ -1,11 +1,16 @@
 """Internal discovery adapter and the only participant projection."""
-from datetime import datetime, timedelta
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta, timezone
+import json
 from itertools import combinations
 from uuid import uuid4
 
 from fastapi import HTTPException
 
-from connection_discovery.engine import discover
+from connection_discovery.engine import ACTIONS, discover
+from connection_discovery.models import ConnectionOpportunity, ContextView
+from personal_agent.storage import Store as AgentStore
+from .agent_host import TOPICS, report_view
 
 from .policy import CONTACTS, SUMMARIES
 
@@ -46,14 +51,127 @@ def candidate(db, owner, now):
                 policy=dict(source_ref="manual", enabled=True, excluded_scenes=[],
                             excluded_topics=[], blocked_users=[]))
     refs = {r[col] for r in fields.values() for col in ("access", "use_id")}
+    return ContextView.model_validate(view), refs, end
+
+
+def contact_grants(db, owner):
     # Bind already approved contact fields without reading their values into discovery.
+    refs = set()
     contact_refs = db.execute("SELECT d.field,r.id,g.id" + ELIGIBLE + """
         AND g.permission='disclosure' AND g.purpose='introduction'
         AND g.audience='mutually_accepted_peer'""", (owner,))
     for field, read_id, disclosure_id in contact_refs:
         if field in CONTACTS:
             refs.update((read_id, disclosure_id))
-    return view, refs, end
+    return refs
+
+
+@dataclass
+class Offer:
+    subject: str
+    result: ConnectionOpportunity
+    views: dict[str, ContextView]
+    grants: set[str]
+    signature: str
+    expires: datetime
+
+    def summary(self, owner):
+        return " ".join(self.result.preview_for[owner])
+
+    def explanation(self, owner):
+        result = self.result
+        view = self.views[owner]
+        ids = {ref.id for ref in result.evidence if ref.user_id == owner}
+        invite = next(i for i in view.invitations if i.id in ids)
+        return {"scene": result.opportunity_type, "action": ACTIONS[result.opportunity_type],
+                **({"own_invitation": invite.detail} if self.subject.startswith("reviewed:") else {}),
+                "own_evidence": [{"id": f.id, "role": f.role, "topic": TOPICS.get(f.key, "本人确认的主题")}
+                                 for f in view.facts if f.id in ids],
+                "own_window": invite.window.model_dump(mode="json"),
+                "why_now": "双方确认的邀请均在有效期内。",
+                "disclosure": "对方仅可看到你批准的预览。双方接受后才展示已授权的介绍字段。"}
+
+
+def offers(db, a, b, now, *, oid=None, subject=None):
+    if subject and subject.startswith("campus-gym:"):
+        from .campus import offer as campus_offer
+        found = campus_offer(db, a, b, now)
+        if found and found.subject == subject:
+            yield found
+        return
+    if subject and subject.startswith("reviewed:"):
+        from .reviewed import restore_offer
+        offer = restore_offer(db, oid, now)
+        if offer is not None and offer.subject == subject:
+            yield offer
+        return
+    snapshots = {u: AgentStore.discovery_snapshot_in(db, u) for u in (a, b)}
+    if any(s.unresolved_restriction for s in snapshots.values()):
+        return
+    # Evaluate manual activities and reviewed reports separately. Manual summary grants
+    # cannot satisfy the engine's per-fact preview requirement on a report opportunity.
+    modes = ("agent", "manual")
+    if subject is not None:
+        modes = ("agent",) if subject.startswith("agent:") else ("manual",)
+    for mode in modes:
+        views, used, previews, reads = {}, set(), {}, {}
+        cutoff = datetime.max.replace(tzinfo=timezone.utc)
+        for uid, snap in snapshots.items():
+            if mode == "manual":
+                manual = candidate(db, uid, now)
+                if not manual:
+                    break
+                view, refs, end = manual
+                policy = snap.view.policy.model_copy(update={"enabled": True})
+                views[uid] = view.model_copy(update={"policy": policy})
+                used.update(refs)
+                cutoff = min(cutoff, end)
+            else:
+                if not snap.view.policy.enabled:
+                    break
+                views[uid], item_reads, rows = report_view(db, uid, snap, oid)
+                reads.update({(uid, key): gid for key, gid in item_reads.items()})
+                previews.update({(uid, key): r["id"] for key, r in rows.items()})
+        if len(views) != 2:
+            continue
+        result = discover({"contexts": list(views.values()), "as_of": now.date()})
+        for op in result.opportunities:
+            if op.decision != "Recommend":
+                continue
+            key = "agent:" + op.opportunity_id if mode == "agent" else views[a].facts[0].key
+            if subject is not None and key != subject:
+                continue
+            refs = used.copy()
+            revisions = []
+            if mode == "agent":
+                for e in op.evidence:
+                    if e.role == "policy":
+                        continue
+                    refs.add(reads[e.user_id, e.id])
+                    if (e.user_id, e.id) in previews:
+                        refs.add(previews[e.user_id, e.id])
+                    revision = db.execute("SELECT max(version) FROM history WHERE owner=? AND item_id=?",
+                                          (e.user_id, e.id)).fetchone()[0]
+                    revisions.append((e.user_id, e.id, revision))
+            end = op.timing.window.end
+            if end < date.max:
+                cutoff_day = datetime.combine(end + timedelta(days=1), time.min, timezone.utc)
+            else:
+                cutoff_day = datetime.max.replace(tzinfo=timezone.utc)
+            yield Offer(key, op, views, refs, json.dumps(sorted(revisions)), min(cutoff, cutoff_day))
+
+
+def insert_offer(db, a, b, offer):
+    oid = uuid4().hex
+    inserted = db.execute("""INSERT INTO opportunities(id,a,b,subject,state,expires_at)
+        VALUES(?,?,?,?,'Pending',?) ON CONFLICT(a,b,subject) DO NOTHING""",
+                          (oid, a, b, offer.subject, offer.expires.isoformat()))
+    if not inserted.rowcount:
+        return None
+    grants = offer.grants | contact_grants(db, a) | contact_grants(db, b)
+    db.executemany("INSERT INTO dependencies VALUES(?,?)", [(oid, gid) for gid in grants])
+    db.execute("INSERT INTO offer_evidence VALUES(?,?)", (oid, offer.signature))
+    return oid
 
 
 def generate(store):
@@ -61,23 +179,12 @@ def generate(store):
     created = 0
     with store.tx() as db:
         now = store.clock()
-        users = db.execute("SELECT id FROM users ORDER BY id")
-        candidates = [c for user in users if (c := candidate(db, user["id"], now))]
-        for left, right in combinations(candidates, 2):
-            result = discover({"contexts": [left[0], right[0]], "as_of": now.date()})
-            if not any(op.decision == "Recommend" for op in result.opportunities):
-                continue
-            oid = uuid4().hex
-            a, b = left[0]["user_id"], right[0]["user_id"]
-            expires = min(left[2], right[2]).isoformat()
-            subject = left[0]["facts"][0]["key"]
-            inserted = db.execute("""INSERT INTO opportunities(id,a,b,subject,state,expires_at)
-                VALUES(?,?,?,?,'Pending',?) ON CONFLICT(a,b,subject) DO NOTHING""",
-                                  (oid, a, b, subject, expires))
-            if inserted.rowcount:
-                db.executemany("INSERT INTO dependencies VALUES(?,?)",
-                               [(oid, gid) for gid in left[1] | right[1]])
-                created += 1
+        users = [r["id"] for r in db.execute("SELECT id FROM users ORDER BY id")]
+        for a, b in combinations(users, 2):
+            for offer in offers(db, a, b, now):
+                created += int(insert_offer(db, a, b, offer) is not None)
+        from . import campus
+        created += campus.generate(store, db, now)
     return created
 
 
@@ -98,6 +205,17 @@ def current(db, owner, oid, now):
             op["state"] = "Revoked"
         elif now >= datetime.fromisoformat(op["expires_at"]):
             op["state"] = "Expired"
+        else:
+            offer = next(offers(db, op["a"], op["b"], now, oid=oid, subject=op["subject"]), None)
+            bound = db.execute("SELECT signature FROM offer_evidence WHERE opportunity=?", (oid,)).fetchone()
+            grants = {r[0] for r in db.execute("SELECT grant_id FROM dependencies WHERE opportunity=?", (oid,))}
+            # Old manual cards already bound their data through dependencies, before
+            # report revision signatures existed. Report cards always need a signature.
+            signature = bound["signature"] if bound else "[]"
+            if not offer or signature != offer.signature or not offer.grants.issubset(grants):
+                op["state"] = "Revoked"
+            else:
+                op["_offer"] = offer
         if op["state"] != row["state"]:
             db.execute("UPDATE opportunities SET state=?,deferred_by=NULL WHERE id=?", (op["state"], oid))
     return op
@@ -113,10 +231,9 @@ def project(db, op, owner):
         AND r.id IN (SELECT grant_id FROM dependencies WHERE opportunity=?)
         AND g.id IN (SELECT grant_id FROM dependencies WHERE opportunity=?) """
     args = (peer, op["id"], op["id"])
-    preview = db.execute("SELECT d.value" + ELIGIBLE + uses + """ AND d.field='summary'
-        AND g.purpose='recommendation' AND g.audience='recommended_peer'""", args).fetchone()
-    if preview:
-        response["summary"] = SUMMARIES[preview["value"]]
+    offer = op["_offer"]
+    response["summary"] = offer.summary(owner)
+    response["explanation"] = offer.explanation(owner)
     if op["state"] == "Mutual Accepted":
         rows = db.execute("SELECT d.field,d.value" + ELIGIBLE + uses + """
             AND g.purpose='introduction' AND g.audience='mutually_accepted_peer'

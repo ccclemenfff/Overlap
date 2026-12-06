@@ -1,0 +1,335 @@
+{
+  "case": "qa",
+  "model": "Xenova/bge-small-zh-v1.5",
+  "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "runtime": {
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6",
+    "tokenizers": "0.21.4"
+  },
+  "eligible_text_sha256": "782eb131d928caf522fb4e55296b8be9124a768e28925bf6e7714773d87fc4ae",
+  "day": "2026-12-09",
+  "top_k": 2,
+  "scan_limit": 6,
+  "eligible_people": 8,
+  "comparisons": 32,
+  "exact_key_candidates": {
+    "cheng-ye": [],
+    "gu-qiao": [],
+    "su-he": [],
+    "lu-fan": [],
+    "yu-tong": [],
+    "luo-yi": [],
+    "an-ke": [],
+    "xu-shan": []
+  },
+  "exact_key_hits": 0,
+  "top1_hits": 1,
+  "top2_hits": 2,
+  "queries": 2,
+  "mrr": 0.75,
+  "expected_ranks": {
+    "gu-qiao": 2,
+    "cheng-ye": 1
+  },
+  "rankings": {
+    "cheng-ye": [
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.575113
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.567834
+      },
+      {
+        "owner": "xu-shan",
+        "cosine": 0.519846
+      },
+      {
+        "owner": "luo-yi",
+        "cosine": 0.514854
+      }
+    ],
+    "gu-qiao": [
+      {
+        "owner": "su-he",
+        "cosine": 0.641441
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.598058
+      },
+      {
+        "owner": "lu-fan",
+        "cosine": 0.587009
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.549924
+      }
+    ],
+    "su-he": [
+      {
+        "owner": "luo-yi",
+        "cosine": 0.775812
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.639997
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.629872
+      },
+      {
+        "owner": "xu-shan",
+        "cosine": 0.621878
+      }
+    ],
+    "lu-fan": [
+      {
+        "owner": "xu-shan",
+        "cosine": 0.661971
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.636209
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.562733
+      },
+      {
+        "owner": "luo-yi",
+        "cosine": 0.510961
+      }
+    ],
+    "yu-tong": [
+      {
+        "owner": "xu-shan",
+        "cosine": 0.666976
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.594002
+      },
+      {
+        "owner": "luo-yi",
+        "cosine": 0.562299
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.536089
+      }
+    ],
+    "luo-yi": [
+      {
+        "owner": "su-he",
+        "cosine": 0.766673
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.558368
+      },
+      {
+        "owner": "lu-fan",
+        "cosine": 0.523926
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.490513
+      }
+    ],
+    "an-ke": [
+      {
+        "owner": "lu-fan",
+        "cosine": 0.682739
+      },
+      {
+        "owner": "su-he",
+        "cosine": 0.647773
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.604803
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.598382
+      }
+    ],
+    "xu-shan": [
+      {
+        "owner": "lu-fan",
+        "cosine": 0.663593
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.647616
+      },
+      {
+        "owner": "su-he",
+        "cosine": 0.631117
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.509783
+      }
+    ]
+  },
+  "lexical_expected_ranks": {
+    "gu-qiao": 1,
+    "cheng-ye": 1
+  },
+  "lexical_rankings": {
+    "cheng-ye": [
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.056434
+      },
+      {
+        "owner": "luo-yi",
+        "cosine": 0.035503
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.025838
+      },
+      {
+        "owner": "xu-shan",
+        "cosine": 0.013572
+      }
+    ],
+    "gu-qiao": [
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.056434
+      },
+      {
+        "owner": "su-he",
+        "cosine": 0.036912
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.023348
+      },
+      {
+        "owner": "lu-fan",
+        "cosine": 0.017225
+      }
+    ],
+    "su-he": [
+      {
+        "owner": "luo-yi",
+        "cosine": 0.163963
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.060849
+      },
+      {
+        "owner": "xu-shan",
+        "cosine": 0.038378
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.036912
+      }
+    ],
+    "lu-fan": [
+      {
+        "owner": "an-ke",
+        "cosine": 0.114156
+      },
+      {
+        "owner": "xu-shan",
+        "cosine": 0.054346
+      },
+      {
+        "owner": "luo-yi",
+        "cosine": 0.032961
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.017225
+      }
+    ],
+    "yu-tong": [
+      {
+        "owner": "xu-shan",
+        "cosine": 0.179323
+      },
+      {
+        "owner": "luo-yi",
+        "cosine": 0.087613
+      },
+      {
+        "owner": "an-ke",
+        "cosine": 0.046358
+      },
+      {
+        "owner": "gu-qiao",
+        "cosine": 0.023348
+      }
+    ],
+    "luo-yi": [
+      {
+        "owner": "su-he",
+        "cosine": 0.163963
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.087613
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.035503
+      },
+      {
+        "owner": "lu-fan",
+        "cosine": 0.032961
+      }
+    ],
+    "an-ke": [
+      {
+        "owner": "lu-fan",
+        "cosine": 0.114156
+      },
+      {
+        "owner": "su-he",
+        "cosine": 0.060849
+      },
+      {
+        "owner": "yu-tong",
+        "cosine": 0.046358
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.025838
+      }
+    ],
+    "xu-shan": [
+      {
+        "owner": "yu-tong",
+        "cosine": 0.179323
+      },
+      {
+        "owner": "lu-fan",
+        "cosine": 0.054346
+      },
+      {
+        "owner": "su-he",
+        "cosine": 0.038378
+      },
+      {
+        "owner": "cheng-ye",
+        "cosine": 0.013572
+      }
+    ]
+  },
+  "unaligned_target_v1": {
+    "decision": "Skip",
+    "reason": "no_basis"
+  }
+}

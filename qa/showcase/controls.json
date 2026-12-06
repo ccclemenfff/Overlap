@@ -1,0 +1,10 @@
+[
+  {"alias": "青苗", "campus": "雾桐校区", "venue": "一号健身房", "weekly": "每周二 17:50–18:25", "willing": false,
+   "statement": "我原本就这个时段去这一馆。那两周我只想独练，也别介绍人来跟我打招呼。"},
+  {"alias": "小简", "campus": "雾桐校区", "venue": "一号健身房", "weekly": "每周二 18:35–19:20", "willing": true,
+   "statement": "我一般要晚一轮才过去。碰见熟面孔我愿意点头，别为我多留一会儿。"},
+  {"alias": "阿临", "campus": "白榆校区", "venue": "一号健身房", "weekly": "每周二 17:55–18:35", "willing": true,
+   "statement": "我们校区也有一号健身房。我就在本校区练，遇到人可以打招呼。"},
+  {"alias": "小辛", "campus": "雾桐校区", "venue": "二号健身房", "weekly": "每周二 17:55–18:35", "willing": true,
+   "statement": "我平时去二号馆。如果本来就在同一个馆，我愿意碰面时点个头。"}
+]

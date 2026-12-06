@@ -3,9 +3,11 @@ import { ActivityIndicator, Alert, Button, Text, View } from 'react-native';
 import Storage from 'expo-sqlite/kv-store';
 import * as Haptics from 'expo-haptics';
 import { initial, type State } from './model';
+import { setAccountCredential } from './agentApi';
 
 const key = 'overlap.device.v1';
-type Session = { state: State; save: (change: (state: State) => State) => boolean };
+type Session = { state: State; save: (change: (state: State) => State) => boolean;
+  account: string | null; selectAccount: (id: string | null, token?: string) => void };
 const Context = createContext<Session | null>(null);
 export function useSession() {
   const session = useContext(Context);
@@ -16,6 +18,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const current = useRef<State>(initial());
   const [state, setState] = useState<State | null>(null);
   const [error, setError] = useState(false);
+  const [account, setAccount] = useState<string | null>(null);
   const [attempt, reload] = useState(0);
   useEffect(() => {
     let live = true;
@@ -53,5 +56,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         { text: '取消' }, { text: '清除', style: 'destructive', onPress: () => save(initial) },
       ])}/></> : <ActivityIndicator accessibilityLabel="正在读取本机记录" color="#92573E"/>}
   </View>;
-  return <Context.Provider value={{ state, save }}>{children}</Context.Provider>;
+  function selectAccount(id: string | null, token = '') {
+    setAccountCredential(token); setAccount(id);
+  }
+  return <Context.Provider value={{ state, save, account, selectAccount }}>{children}</Context.Provider>;
 }

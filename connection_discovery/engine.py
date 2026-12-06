@@ -131,6 +131,9 @@ def decide_window(people, invitations, facts, today, familiar):
         code = "no_live_window" if same_channel else "incompatible_channel"
         return "Skip", code, None, tuple(i[0] for i in invitations)
     first_day, start, end, _, _, a, b = min(options, key=lambda row: row[:5])
+    if any(p.policy.pause_all_until_resume or (not familiar and p.policy.pause_new_until_resume)
+           for p in people):
+        return "Defer", "await_resume", None, (a, b)
     window = Window(start=start, end=end)
     if first_day > today:
         return "Defer", "future_window", window, (a, b)
@@ -148,6 +151,7 @@ MESSAGES = {
     "incompatible_channel": "双方认可的交流渠道或公共活动场域没有交集。",
     "no_preview": "至少一方缺少可用于解释此次机会的授权摘要。",
     "future_window": "双方的意愿、暂停设置和证据有效期相交于未来日期。",
+    "await_resume": "存在尚有效的共同窗口，但用户暂时暂停介绍；本人恢复后重新评估。",
     "supported_now": "评估日落在双方都开放且证据仍然有效的日期内。",
 }
 
@@ -179,7 +183,8 @@ def evaluate(people, motif, today, history=(), initial_code=None):
                 familiar = bool(history)
                 # A pause exemption itself needs current bilateral relationship evidence.
                 timing_facts = facts
-                if familiar and any(p.policy.pause_new_through and p.policy.pause_new_through >= today
+                if familiar and any(p.policy.pause_new_until_resume or
+                                    (p.policy.pause_new_through and p.policy.pause_new_through >= today)
                                     for p in people):
                     timing_facts += history[0]
                     for p, f in zip(people, history[0]):
@@ -187,9 +192,9 @@ def evaluate(people, motif, today, history=(), initial_code=None):
                         if item not in evidence:
                             evidence.append(item)
                 decision, code, window, intents = decide_window(people, options, timing_facts, today, familiar)
-                if not window:
+                if decision == "Skip":
                     evidence.extend(ref(p, i) for p, group in zip(people, options) for i in group)
-                if window and not all(approved):
+                if decision != "Skip" and not all(approved):
                     decision, code, window = "Skip", "no_preview", None
     for p, intent in zip(people, intents):
         if intent:
@@ -208,18 +213,23 @@ def evaluate(people, motif, today, history=(), initial_code=None):
         value = f"{action}。可从“{motif.left[-1].detail}”和“{motif.right[-1].detail}”入手。"
     identity = [users, motif.scene, [[(f.role, f.key, f.method) for f in side] for side in sides]]
     digest = sha256(json.dumps(identity).encode()).hexdigest()[:24]
+    withheld = [f"{p.user_id}/{f.id} 仅供内部核对，不提供对方预览。"
+                for p, side in zip(people, sides) for f in side if not f.preview or f.role == "known"]
+    uncertainty = [MESSAGES[code]] if decision != "Recommend" else ["双方对这次具体介绍的接受意愿仍需分别确认。"]
+    if any(x.method and x.method == y.method and x.key != y.key for x in motif.left for y in motif.right):
+        uncertainty.append("双方确认了同一种方法，该方法在另一个项目中的实际效果仍待尝试。")
     return ConnectionOpportunity(
         opportunity_id=digest, users=users, opportunity_type=motif.scene,
         intersection=[f.detail for f in facts], reasons=reasons, value=value,
         timing=Timing(evaluated_on=today, explanation=MESSAGES[code] if code in
-                      ("supported_now", "future_window", "no_live_window", "incompatible_channel")
+                      ("supported_now", "future_window", "await_resume", "no_live_window", "incompatible_channel")
                       else "此决策未建立可发布的推荐时段。", window=window),
         intent_basis={uid: i.detail if i else None for uid, i in zip(users, intents)},
         preview_for=preview,
         cannot_disclose=["仅获匹配授权的内容", "未经逐条批准的措辞、内部理由和证据来源",
-                         "身份、联系方式、精确位置、行动轨迹及原始会话"],
+                         "身份、联系方式、精确位置、行动轨迹及原始会话", *withheld],
         decision=decision, reason_code=code,
-        uncertainty=[MESSAGES[code]] if decision != "Recommend" else ["双方对这次具体介绍的接受意愿仍需分别确认。"],
+        uncertainty=uncertainty,
         evidence=evidence,
     )
 

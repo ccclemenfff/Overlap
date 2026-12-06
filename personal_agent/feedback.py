@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .context import Change, InputIssue, Item, item_from, social_intent, validate_text
+from .context import Change, InputIssue, Item, horizon, item_from, social_intent, validate_text
 
 
 class Clarify(InputIssue):
@@ -31,14 +31,14 @@ def propose_feedback(comment: str, items: list[Item], target: Item | None) -> li
             raise Clarify("请指出要完整删除的那一条信息。")
         return [Change(category="data_deletion", item_id=old.id, after=None)]
 
-    if re.search(r"(不(要|允许|希望|能)|禁止|不能|别).*(用|拿|用于|使用|参与).*(匹配|发现连接|推荐)|不参与匹配|不用于匹配", comment):
+    if re.search(r"(不(要|想|允许|希望|能)|禁止|不能|别).*(用|拿|用于|使用|参与).*(匹配|发现连接|推荐)|不参与匹配|不用于匹配", comment):
         old = referenced_item(comment, items, target)
         return [Change(category="matching_scope", item_id=old.id,
                        after=old.model_copy(update={"match_allowed": False}))]
 
     if target is None and items and re.search(r"我(其实)?不是|不是.+而是|更正为|应改为", comment):
         target = referenced_item(comment, items, None)
-    clauses = re.split(r"[。；;！\n]+|[，,]?\s*(?:但是|但(?!(?:是)?愿)|不过)\s*|[，,]\s*(?=(?:我)?(?:最近|暂时|不想|不希望|也想|希望|想尝试))", comment)
+    clauses = re.split(r"[。；;！\n]+|[，,]?\s*(?:但是|但(?!(?:是)?愿)|不过)\s*|[，,]\s*(?=(?:我)?(?:最近|暂时|不想|不希望|不代表|也想|希望|想尝试))", comment)
     changes: list[Change] = []
     used_target = False
     for clause in filter(None, (c.strip(" ，,") for c in clauses)):
@@ -47,12 +47,17 @@ def propose_feedback(comment: str, items: list[Item], target: Item | None) -> li
             category = {"explore": "future_exploration", "only": "matching_scope"}.get(intent, "preference_adjustment")
             # A targeted change to an existing social direction supersedes that direction.
             replace = target if target and target.intent != "none" and not used_target else None
+            if re.search(r"也想|还想|另外|同时", clause) or (
+                    replace and replace.horizon == "long_term" and horizon(clause) == "recent"):
+                replace = None
         elif re.search(r"(更喜欢|倾向于|偏好|不喜欢)", clause):
             category = "preference_adjustment"
             replace = target if target and not used_target and target.kind == "tendency" else None
         elif re.search(r"(?:我|本人)(?:其实|确实|已经|一直|长期|最近|目前|现在|曾经|曾|在|不是|是|做|擅长|喜欢|有|会)|^改为|^应改为|^更正为", clause):
             category = "fact_correction"
             correction = len([c for c in clauses if c.strip()]) == 1 or re.search(r"其实|不是|更正|改为", clause)
+            if target and target.kind == "inference" and "确实" in clause:
+                correction = True
             replace = target if correction and target and not used_target and target.intent == "none" else None
         else:
             raise Clarify("这句话希望怎样改变描述或今后的连接？请补充一个具体说法。")

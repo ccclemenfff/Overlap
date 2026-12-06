@@ -28,11 +28,14 @@ def fixed_owner(value):
 
 
 class ProductCase(TestCase):
+    participant_host = False
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.consent = ConsentStore(Path(tmp.name) / "consent.db", clock=lambda: NOW)
-        self.personal = agent.Store(Path(tmp.name) / "context.db")
+        if not self.participant_host:
+            self.personal = agent.Store(Path(tmp.name) / "context.db")
         clock = patch("personal_agent.storage.now", return_value=NOW.isoformat())
         clock.start()
         self.addCleanup(clock.stop)
@@ -41,15 +44,17 @@ class ProductCase(TestCase):
         self.agent = {}
         privacy = create_app(self.consent)
         for uid, (owner, token) in self.identities.items():
-            self.me[uid] = TestClient(privacy, headers={"Authorization": f"Bearer {token}"})
-            # The module requires an owner from its host. Fix one identity per
-            # client, without overriding production auth on participant routes.
-            app = FastAPI()
-            app.include_router(agent.router)
-            agent.register_errors(app)
-            app.dependency_overrides[agent.get_owner] = fixed_owner(owner)
-            app.dependency_overrides[agent.get_store] = lambda: self.personal
-            self.agent[uid] = TestClient(app, base_url="http://testserver/api/personal-agent/")
+            headers = {"Authorization": f"Bearer {token}"}
+            self.me[uid] = TestClient(privacy, headers=headers)
+            app = privacy
+            if not self.participant_host:
+                # Isolated personal-module contract cases use a test owner and DB.
+                app = FastAPI()
+                app.include_router(agent.router)
+                agent.register_errors(app)
+                app.dependency_overrides[agent.get_owner] = fixed_owner(owner)
+                app.dependency_overrides[agent.get_store] = lambda: self.personal
+            self.agent[uid] = TestClient(app, base_url="http://testserver/api/personal-agent/", headers=headers)
             self.addCleanup(self.agent[uid].close)
             self.addCleanup(self.me[uid].close)
 
@@ -66,20 +71,21 @@ class ProductCase(TestCase):
             "draft_id": draft["draft_id"], "selected": [c["item_id"] for c in draft["changes"]]}))
 
     def import_report(self, uid, **options):
-        preview = self.agent[uid].post("imports/preview", json={
-            "source": "report", "version": self.profile(uid)["version"], "text": report(uid, **options)})
+        preview = self.agent[uid].post("reports/preview", json={
+            "read_allowed": True, "use_model": False, "version": self.profile(uid)["version"],
+            "text": report(uid, **options)})
         return self.commit(uid, self.ok(preview))
 
     def correct(self, uid, old, new):
         profile = self.profile(uid)
         draft = self.ok(self.agent[uid].post("feedback/preview", json={
-            "version": profile["version"], "target_id": self.item(profile, old)["id"], "text": new}))
+            "version": profile["version"], "target_id": self.item(profile, old)["id"], "text": "更正为：" + new}))
         self.assertEqual(self.profile(uid), profile, "反馈预览不应立即改变上下文")
         return self.commit(uid, draft)
 
     @staticmethod
     def item(profile, text):
-        return next(i for i in profile["items"] if i["text"] == text)
+        return next(i for i in profile["items"] if i["text"].rstrip("。") == text.rstrip("。"))
 
     def bind(self, uid, text, binding):
         profile = self.profile(uid)
@@ -100,15 +106,15 @@ class ProductCase(TestCase):
         if use:
             return self.grant(uid, field, use)
 
-    def sharing(self, uid):
-        self.manual(uid, "summary", "exchange", "preview")
+    def introduction_fields(self, uid):
         self.manual(uid, "display_name", "私有昵称-" + uid)
         return self.manual(uid, "email", contact(uid), "intro")
 
     def enroll_walk(self, uid, allow_match=True):
         self.manual(uid, "activity", "walking", "match" if allow_match else None)
         self.manual(uid, "invitation", "walking", "match")
-        return self.sharing(uid)
+        self.manual(uid, "summary", "exchange", "preview")
+        return self.introduction_fields(uid)
 
     def cards(self, uid):
         return self.ok(self.me[uid].get("/me/opportunities"))

@@ -70,6 +70,8 @@ class Policy(Record):
     blocked_users: list[Key]
     pause_new_through: date | None = None
     pause_all_through: date | None = None
+    pause_new_until_resume: StrictBool = False
+    pause_all_until_resume: StrictBool = False
 
 
 class ContextView(Record):

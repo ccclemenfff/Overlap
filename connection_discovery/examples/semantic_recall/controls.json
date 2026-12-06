@@ -1,0 +1,445 @@
+{
+  "as_of": "2026-12-09",
+  "contexts": [
+    {
+      "user_id": "fan-ning",
+      "version": "v1",
+      "policy": {
+        "source_ref": "fan-ning.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "fan-ning.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "help_offer",
+          "key": "receipt-batch",
+          "detail": "能帮小店把票据成批扫成 PDF，按凭证号查哪一页漏了。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "fan-ning.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "receipt-batch"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "愿意线上演示扫描进纸和缺页核对；照片的修复留档我没做过。"
+        }
+      ]
+    },
+    {
+      "user_id": "wen-qi",
+      "version": "v1",
+      "policy": {
+        "source_ref": "wen-qi.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "wen-qi.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "audit-missing-pages",
+          "detail": "几十页采购凭证要数字化，交给会计之前得确认每页都在。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "wen-qi.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "audit-missing-pages"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "希望在线上请教批量进纸后怎样找出漏掉的一张。"
+        }
+      ]
+    },
+    {
+      "user_id": "mo-zi",
+      "version": "v1",
+      "policy": {
+        "source_ref": "mo-zi.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "mo-zi.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "help_offer",
+          "key": "audio-takes",
+          "detail": "在广播剪辑里给每次人声修改留一个可退回的工程副本。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "mo-zi.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "audio-takes"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "可以拿一段多轨录音线上演示怎样保住原始声音、撤掉某一次剪辑。"
+        }
+      ]
+    },
+    {
+      "user_id": "ma-yu",
+      "version": "v1",
+      "policy": {
+        "source_ref": "ma-yu.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "ma-yu.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "recover-multitrack",
+          "detail": "乐队的主唱被剪掉了半拍，我想从昨天的多轨工程恢复这一句。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "ma-yu.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "recover-multitrack"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "愿意线上请教如何只撤销声音剪辑而保留后面的混音。"
+        }
+      ]
+    },
+    {
+      "user_id": "ji-wei",
+      "version": "v1",
+      "policy": {
+        "source_ref": "ji-wei.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "ji-wei.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "help_offer",
+          "key": "inscription-reading",
+          "detail": "长期释读民国手札的行草，能把难认的落款逐字圈出来。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "ji-wei.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "inscription-reading"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "旧相片背面若有手写题字，可以在线一起认字；我不教图像处理。"
+        }
+      ]
+    },
+    {
+      "user_id": "li-qin",
+      "version": "v1",
+      "policy": {
+        "source_ref": "li-qin.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "li-qin.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "old-cursive-signature",
+          "detail": "家里一张合影背后有两行墨字，想弄清末尾署的是谁。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "li-qin.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "old-cursive-signature"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "想线上请懂旧式草书的人解释落款，字已拍清楚。"
+        }
+      ]
+    },
+    {
+      "user_id": "nan-ke",
+      "version": "v1",
+      "policy": {
+        "source_ref": "nan-ke.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "nan-ke.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "help_offer",
+          "key": "print-color-proof",
+          "detail": "做过彩色印样校准，能查明屏幕上看着正常、印在纸上却偏青的原因。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "nan-ke.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "print-color-proof"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "愿在线上带人核对打印色彩配置，手上有样张就行。"
+        }
+      ]
+    },
+    {
+      "user_id": "du-he",
+      "version": "v1",
+      "policy": {
+        "source_ref": "du-he.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "du-he.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "inkjet-cast",
+          "detail": "我印的一批风景明信片全偏绿，屏幕预览却看不出来。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "du-he.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "inkjet-cast"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "希望线上核对打印机和软件的颜色设置，重新打一张试样。"
+        }
+      ]
+    },
+    {
+      "user_id": "su-yi",
+      "version": "v1",
+      "policy": {
+        "source_ref": "su-yi.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "su-yi.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "help_offer",
+          "key": "album-catalog",
+          "detail": "能示范怎样为家庭相册建年代索引，为没有把握的日期留下来源注记。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "su-yi.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "album-catalog"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "愿意线上帮人拟一套老相片的编目编号，修图或扫描流程不熟。"
+        }
+      ]
+    },
+    {
+      "user_id": "lu-xian",
+      "version": "v1",
+      "policy": {
+        "source_ref": "lu-xian.policy",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "f1",
+          "source_ref": "lu-xian.f1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "provenance-dates",
+          "detail": "亲属说同一张全家福拍在两个不同年份，我得保留两种说法及各自来源。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "i1",
+          "source_ref": "lu-xian.i1",
+          "confirmed": true,
+          "confirmed_on": "2026-12-08",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "provenance-dates"
+          ],
+          "channel": "online",
+          "window": {
+            "start": "2026-12-09",
+            "end": "2026-12-10"
+          },
+          "detail": "想线上请教怎样给相册写日期注记和索引，将来还查得到当时是谁说的。"
+        }
+      ]
+    }
+  ]
+}

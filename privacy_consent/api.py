@@ -1,15 +1,22 @@
 from collections import Counter
+from pathlib import Path
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
 from personal_agent.context import InputIssue, MAX_BYTES, extract
-from .connections import current, decide, project
+from personal_agent import api as personal
+from personal_agent import screenshot_ocr
+from .agent_host import Approval, approve, proposal
+from . import participant_feedback, reviewed
+from .connections import TERMINAL, current, decide, project
 from .policy import Grant
+from . import pilot_fields
 from .store import Store, digest, require_access
 
 
@@ -18,7 +25,7 @@ class Decision(BaseModel):
     action: Literal["accept", "reject", "defer", "resume", "revoke"]
 
 
-def create_app(store: Store):
+def create_app(store: Store, *, fictional_lan=False):
     app = FastAPI(title="Overlap Privacy & Consent")
     bearer = HTTPBearer(auto_error=False)
 
@@ -26,6 +33,12 @@ def create_app(store: Store):
     async def private_responses(request, call_next):
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
+        if request.url.path == "/pilot" or request.url.path.startswith("/pilot/"):
+            response.headers["Referrer-Policy"] = "no-referrer"
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; "
+                "form-action 'none'; base-uri 'none'; object-src 'none'")
         return response
 
     @app.exception_handler(RequestValidationError)
@@ -40,6 +53,33 @@ def create_app(store: Store):
                 if user:
                     return user["id"]
         raise HTTPException(401, "Authentication required", headers={"WWW-Authenticate": "Bearer"})
+
+    # Publish the reviewed-report workflow only. The standalone legacy import routes
+    # do not require a per-upload read_allowed flag.
+    from . import campus
+    app.include_router(campus.router_for(store, actor))
+    app.include_router(reviewed.router_for(store, actor))
+    routes = {personal.profile, personal.preview_report, personal.revise_report, personal.discard_report,
+              personal.feedback, personal.commit, personal.review, personal.versions, personal.changes}
+    app.include_router(APIRouter(routes=[r for r in personal.router.routes if r.endpoint in routes]))
+    app.include_router(screenshot_ocr.router, prefix="/api/personal-agent", dependencies=[Depends(actor)])
+    app.dependency_overrides[personal.get_owner] = actor
+    app.dependency_overrides[personal.get_store] = lambda: store.agent
+    personal.register_errors(app)
+
+    @app.get("/api/personal-agent/discovery/context-view")
+    def owner_projection(owner=Depends(actor)):
+        return store.agent.engine_context(owner)
+
+    @app.get("/me/items/{item_id}/preview")
+    def preview_proposal(item_id: str, owner=Depends(actor)):
+        with store.tx() as db:
+            return proposal(db, owner, item_id)
+
+    @app.put("/me/items/{item_id}/preview")
+    def approve_preview(item_id: str, body: Approval, owner=Depends(actor)):
+        with store.tx() as db:
+            return approve(store, db, owner, item_id, body)
 
     @app.get("/me")
     def me(owner=Depends(actor)):
@@ -113,6 +153,17 @@ def create_app(store: Store):
     def decision(oid: str, body: Decision, owner=Depends(actor)):
         with store.tx() as db:
             op = current(db, owner, oid, store.clock())
-            return project(db, decide(db, op, owner, body.action), owner)
+            if op["state"] not in TERMINAL:
+                return project(db, decide(db, op, owner, body.action), owner)
+        # Commit expiry or policy invalidation discovered on this very request.
+        raise HTTPException(409, "Connection closed")
 
+    app.include_router(participant_feedback.router_for(store, actor))
+    app.include_router(pilot_fields.router_for(store, actor))
+    @app.get("/pilot-config", include_in_schema=False)
+    def pilot_config():
+        return {"fictional_lan": fictional_lan}
+
+    app.mount("/pilot", StaticFiles(directory=Path(__file__).with_name("pilot_web"), html=True),
+              name="participant-pilot")
     return app

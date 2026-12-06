@@ -117,6 +117,13 @@ class Store:
             edits = [e for e in edits if e.item_id in selected]
             if row["report"]:
                 report = json.loads(row["report"])
+                if report.get("input_kind") == "external_profile":
+                    # For this import, selecting a line explicitly acknowledges its wording as a self-description.
+                    for edit in edits:
+                        if edit.after:
+                            if edit.after.quoted_context_only:
+                                raise InputIssue("这是他人的引文。若要描述自己，请先改写为本人的表述。")
+                            edit.after.confirmed = True
                 db.execute("INSERT INTO report_metadata VALUES(?,?,?)", (owner, report["id"], row["report"]))
             self.apply(db, owner, row["version"] + 1, row["source"], edits)
         return self.profile(owner)
@@ -141,10 +148,11 @@ class Store:
                 db.execute("""INSERT INTO items VALUES(?,?,?) ON CONFLICT(owner,id)
                               DO UPDATE SET data=excluded.data""", (owner, edit.item_id, after))
             # For imports this records confirmation of the claim, separately from accepting an import.
-            confirmed = source not in ("report", "conversation", "supplement") or bool(edit.after and edit.after.confirmed)
+            change_source = edit.after.source if source == "report" and edit.after else source
+            confirmed = change_source not in ("report", "external_profile", "conversation", "supplement") or bool(edit.after and edit.after.confirmed)
             db.execute("""INSERT INTO history(owner,version,item_id,category,source,timestamp,confirmed,
                           previous,current,redacted) VALUES(?,?,?,?,?,?,?,?,?,?)""",
-                       (owner, version, edit.item_id, edit.category, source, stamp, confirmed, before, after, deleted))
+                       (owner, version, edit.item_id, edit.category, change_source, stamp, confirmed, before, after, deleted))
         db.execute("""DELETE FROM report_metadata WHERE owner=? AND id NOT IN
                       (SELECT json_extract(data, '$.report_id') FROM items WHERE owner=?
                        AND json_extract(data, '$.report_id') IS NOT NULL)""", (owner, owner))
@@ -188,7 +196,7 @@ class Store:
 
     def discovery(self, owner):
         version, items = self.read(owner)
-        blocked = any(i.intent in ("exclude", "only", "avoid") and not (i.confirmed and i.match_allowed) for i in items)
+        blocked = any(i.intent in ("exclude", "only") and not (i.confirmed and i.match_allowed) for i in items)
         available = [i for i in items if i.confirmed and i.match_allowed and not blocked]
         def entry(i):
             return {"id": i.id, "text": i.text, "kind": i.kind, "horizon": i.horizon,
@@ -197,12 +205,29 @@ class Store:
                 "context": [entry(i) for i in available if i.intent == "none"],
                 "social_intent": [entry(i) for i in available if i.intent != "none"]}
 
-    def engine_context(self, owner):
-        from .projection import engine_view
+    def discovery_snapshot(self, owner):
+        """Read evidence revisions, policies and eligible records in the same transaction."""
         with self.transaction(False) as db:
-            items = [Item.model_validate_json(r[0]) for r in
-                     db.execute("SELECT data FROM items WHERE owner=? ORDER BY rowid", (owner,))]
-            dates = dict(db.execute("""SELECT item_id,substr(max(timestamp),1,10) FROM history
-                                       WHERE owner=? AND confirmed=1 GROUP BY item_id""", (owner,)))
-            return engine_view(owner, self.version(db, owner), items, dates)
+            return self.discovery_snapshot_in(db, owner)
+
+    @classmethod
+    def discovery_snapshot_in(cls, db, owner):
+        """Also used by the host inside its consent or Agent-write transaction."""
+        from .projection import build_snapshot
+        items = [Item.model_validate_json(r[0]) for r in
+                 db.execute("SELECT data FROM items WHERE owner=? ORDER BY rowid", (owner,))]
+        rows = db.execute("""SELECT item_id, max(version) AS revision,
+                             substr(max(CASE WHEN confirmed=1 THEN timestamp END),1,10) AS confirmed_on
+                             FROM history WHERE owner=? GROUP BY item_id""", (owner,))
+        dates, revisions = {}, {}
+        for row in rows:
+            revisions[row["item_id"]] = row["revision"]
+            dates[row["item_id"]] = row["confirmed_on"]
+        return build_snapshot(owner, cls.version(db, owner), items, dates, revisions)
+
+    def engine_context(self, owner, approved_previews=None, *, expected_version=None):
+        snapshot = self.discovery_snapshot(owner)
+        if expected_version is not None and expected_version != snapshot.version:
+            raise Conflict("上下文版本已变化，请重新核对条目授权。")
+        return snapshot.with_previews(approved_previews)
 

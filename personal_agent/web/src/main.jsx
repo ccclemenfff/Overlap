@@ -12,6 +12,7 @@ const sceneLabels = { collaboration:'合作', advice:'经验答疑', discussion:
 
 async function api(path, options = {}) {
   const response = await fetch('/api/personal-agent/' + path, options)
+  if (response.status === 204) return null
   const result = await response.json()
   if (!response.ok) {
     const error = new Error(typeof result.detail === 'string' ? result.detail : '输入格式有误，请检查后重试。')
@@ -53,12 +54,25 @@ function Review({ item, save, busy }) {
 function ImportBox({ version, busy, run, onDraft, useModel }) {
   const [source, setSource] = useState('report')
   const [text, setText] = useState('')
+  const [name, setName] = useState(null)
+  const [read, setRead] = useState(false)
+  useEffect(()=>setRead(false),[useModel])
   const file = useRef(null)
   async function upload(f) {
     if (!f) return
-    const query = new URLSearchParams({ source, filename:f.name, version, use_model:useModel })
-    await run(async()=>onDraft(await api('imports/file?' + query, { method:'POST', body:f, headers:{'Content-Type':'application/octet-stream'} })))
+    await run(async()=>{
+      if (!/\.(md|markdown|txt)$/i.test(f.name) || f.size > 256*1024) throw new Error('请选择 256 KiB 以内的 Markdown 或文本文件。')
+      let content
+      try {content=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}
+      catch {throw new Error('无法读取文件，请另存为 UTF-8 编码。')}
+      setText(content); setName(f.name); setRead(false)
+    })
     file.current.value=''
+  }
+  async function previewInput() {
+    const base = {text,version,use_model:useModel}
+    if (source==='report') onDraft(await api('reports/preview',json({...base,read_allowed:read,filename:name})))
+    else onDraft(await api('imports/preview',json({...base,source})))
   }
   return <section className="panel">
     <h2>导入上下文</h2>
@@ -66,12 +80,30 @@ function ImportBox({ version, busy, run, onDraft, useModel }) {
     <select id="source" value={source} onChange={e=>setSource(e.target.value)}>{['report','conversation','supplement'].map(k=><option key={k} value={k}>{sources[k]}</option>)}</select>
     <label htmlFor="material">Markdown 或纯文本</label>
     <textarea id="material" rows="6" placeholder="粘贴你想交给 Agent 理解的内容…" value={text} onChange={e=>setText(e.target.value)}/>
-    <p className="hint">只读取你提交的材料。你可以逐条预览，再决定保留哪些内容。</p>
-    <div className="actions"><button className="primary" disabled={busy || !text.trim()} onClick={()=>run(async()=>onDraft(await api('imports/preview',json({text,source,version,use_model:useModel}))))}>预览线索</button>
+    {name && <small>{name}</small>}
+    <label className="check"><input type="checkbox" checked={read} onChange={e=>setRead(e.target.checked)}/>允许 Agent 读取上述材料，生成私有预览</label>
+    <div className="actions"><button className="primary" disabled={busy || !read || !text.trim()} onClick={()=>run(previewInput)}>预览线索</button>
       <button disabled={busy} onClick={()=>file.current.click()}>选择文件</button>
       <input type="file" ref={file} accept=".md,.markdown,.txt" hidden onChange={e=>upload(e.target.files[0])}/></div>
     <small>UTF-8 · .md / .txt · 最大 256 KiB</small>
   </section>
+}
+
+function DraftComment({draft, busy, run, useModel, onDraft}) {
+  const [value,setValue]=useState(''), [target,setTarget]=useState(''), [question,setQuestion]=useState('')
+  const revise=async()=>{
+    const result=await api('reports/'+draft.draft_id+'/feedback',json({target_id:target||null,text:value,use_model:useModel}))
+    if (result.question) { setQuestion(result.question); return }
+    onDraft(result)
+  }
+  return <details className="review"><summary>保存前修改描述</summary>
+    <select aria-label="选择草稿中的句子" value={target} onChange={e=>setTarget(e.target.value)}>
+      <option value="">整体修改</option>{draft.sentences.map(s=><option key={s.item_id} value={s.item_id}>{s.text}</option>)}
+    </select>
+    <textarea aria-label="草稿修改意见" value={value} onChange={e=>setValue(e.target.value)} placeholder="写下需要修正的内容…"/>
+    {question && <p className="notice">{question}</p>}
+    <button disabled={busy || !value.trim()} onClick={()=>run(revise)}>更新草稿</button>
+  </details>
 }
 
 function App() {
@@ -79,7 +111,8 @@ function App() {
   const [tab,setTab] = useState('profile'), [selected,setSelected] = useState(null)
   const [text,setText] = useState(''), [draft,setDraft] = useState(null), [checked,setChecked] = useState([])
   const [busy,setBusy] = useState(false), [error,setError] = useState(''), [notice,setNotice] = useState('')
-  const [question,setQuestion] = useState(''), [useModel,setUseModel] = useState(false)
+  const [question,setQuestion] = useState(''), [allowAI,setAllowAI] = useState(true)
+  const useModel = !!profile?.model_available && allowAI
   const [composerKey,setComposerKey] = useState(0)
   const comment = useRef(null), preview = useRef(null)
   async function refresh() {
@@ -135,10 +168,16 @@ function App() {
             <button disabled={busy || !text.trim()} onClick={()=>run(async()=>getDraft(await api('feedback/preview',json({version:profile.version,target_id:selected,text,use_model:useModel}))))}>预览修改</button>
           </section>
         </div><aside>
+          {profile.model_available && <label className="check model"><input type="checkbox" checked={useModel} onChange={e=>{setAllowAI(e.target.checked);setDraft(null)}}/>使用 Overlap AI（提交时将相关内容发给平台的模型服务商处理）</label>}
           <ImportBox key={composerKey} version={profile.version} busy={busy} run={run} onDraft={getDraft} useModel={useModel}/>
-          {profile.model_available && <label className="check model"><input type="checkbox" checked={useModel} onChange={e=>{setUseModel(e.target.checked);setDraft(null)}}/>使用已配置的模型解析材料或评论（发送相关上下文）</label>}
         </aside></div>}
-      {tab==='profile' && draft && <section ref={preview} className="panel preview"><div className="sectionTitle"><h2>核对本次变更</h2><button className="link" onClick={()=>setDraft(null)}>取消</button></div>
+      {tab==='profile' && draft && <section ref={preview} className="panel preview"><div className="sectionTitle"><h2>核对本次变更</h2><button className="link" disabled={busy} onClick={()=>run(async()=>{
+        if (draft.report) await api('reports/'+draft.draft_id,{method:'DELETE'})
+        setDraft(null)
+      })}>取消</button></div>
+        {draft.report && <><small>{draft.report.source_label} · {draft.report.method==='model'?'模型解析':'本地解析'}</small>
+          <details><summary>资料范围与使用边界</summary><p>{draft.report.scope || '资料范围未说明'}</p><p style={{whiteSpace:'pre-line'}}>{draft.report.boundaries || '使用边界未说明'}</p></details>
+          <DraftComment key={draft.draft_id} draft={draft} busy={busy} run={run} useModel={useModel} onDraft={getDraft}/></>}
         {draft.changes.map(c=>{const before=profile.items.find(i=>i.id===c.item_id); return <label key={c.item_id} className="change">
           <input type="checkbox" checked={checked.includes(c.item_id)} onChange={e=>setChecked(e.target.checked?[...checked,c.item_id]:checked.filter(id=>id!==c.item_id))}/>
           <div><strong>{categories[c.category]}</strong>{before && <p>原内容　{before.text}</p>}{c.after ? <><p>{c.after.text}</p><Meta item={c.after}/><small>依据　{c.after.evidence}</small>{c.category==='matching_scope' && !c.after.match_allowed && <small>匹配授权将关闭</small>}</> : <p>删除这条资料及其历史原文。</p>}</div></label>})}

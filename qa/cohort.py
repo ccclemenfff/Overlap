@@ -39,16 +39,18 @@ def report(uid, *, initial=False, extra=()):
     clues.extend(extra)
     intents = [WORK if uid in {"lin", "qiao"} and i["scene"] == "collaboration"
                else i["detail"] for i in person["invitations"]]
+    exclusions = []
     if "collaboration" in person["policy"]["excluded_scenes"]:
-        intents.append("我不希望推荐工作合作伙伴。")
+        exclusions.append("我不希望推荐工作合作伙伴。")
     if until := person["policy"].get("pause_new_through"):
-        intents.append(f"截至 {until}（含）暂停认识新人。")
+        exclusions.append(f"截至 {until}（含）暂停认识新人。")
     # Most narrative lines deliberately repeat an evidence row, as reports can do.
     narrative = next((line[2:].split("｜")[0] for line in clues), "未说明")
     return "\n".join(["## 资料范围", "虚构测试材料，来自本人核对的记录。",
                       "## 你目前对我的理解", narrative,
                       "## 有依据的个人线索", *clues, "## 我期待的连接",
-                      *(intents or ["未说明"]), "## 信息使用边界",
+                      "**想认识或一起做什么**", *(intents or ["未说明"]),
+                      "**明确排除的匹配方向**", *(exclusions or ["未说明"]), "## 信息使用边界",
                       "允许读取、匹配及披露的范围以本次逐项授权为准。"])
 
 
