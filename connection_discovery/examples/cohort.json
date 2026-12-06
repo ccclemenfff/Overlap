@@ -1,0 +1,691 @@
+{
+  "as_of": "2026-12-06",
+  "contexts": [
+    {
+      "user_id": "lin",
+      "version": "v1",
+      "policy": {
+        "source_ref": "lin.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "mix",
+          "source_ref": "lin.mix.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "binaural-mix",
+          "detail": "馆内转弯提示在两声道试听里方向不清，需要重做双耳混音。",
+          "preview": "正在为展览声音导览寻找双耳混音反馈。"
+        },
+        {
+          "id": "script",
+          "source_ref": "lin.script.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "skill",
+          "key": "plain-language",
+          "detail": "已把两组展签改成可边走边听的易读短句，能提供逐句编辑。",
+          "preview": "可以一起把说明稿改写成易读短句。"
+        },
+        {
+          "id": "route",
+          "source_ref": "lin.route.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "museum-wayfinding",
+          "detail": "声音导览试走时观众跟丢了转弯提示，想用不看脚本的盲听回放找出误解从哪一句开始。",
+          "preview": "想试一次不看脚本的回放，检验声音提示是否听得懂。",
+          "method": "blind-playback",
+          "expires": "2026-12-16"
+        },
+        {
+          "id": "bird",
+          "source_ref": "lin.bird.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "interest",
+          "key": "birding",
+          "detail": "休息时独自观察过境水鸟。",
+          "preview": "喜欢看过境水鸟。"
+        },
+        {
+          "id": "bird-log",
+          "source_ref": "lin.bird-log.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "peer_goal",
+          "key": "field-log",
+          "detail": "正把观鸟手记改成可互查的记录卡，想拿一页样张互校。",
+          "preview": "正在试做能让别人复查的观鸟记录卡。"
+        },
+        {
+          "id": "old",
+          "source_ref": "lin.old.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "known",
+          "key": "jiang",
+          "detail": "曾与江棠合编毕业口述史小册，已两年没有联系。",
+          "preview": null
+        },
+        {
+          "id": "reprint",
+          "source_ref": "lin.reprint.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "occasion",
+          "key": "booklet-reprint",
+          "detail": "旧刊本月补印，编辑来问能否一起核对当年的图注。",
+          "preview": "想借小册补印核对旧图注。",
+          "expires": "2026-12-14"
+        },
+        {
+          "id": "rumor",
+          "source_ref": "lin.rumor.review",
+          "confirmed": false,
+          "confirmed_on": null,
+          "read": true,
+          "match": true,
+          "role": "skill",
+          "key": "studio",
+          "detail": "模型猜测可能掌握录音棚资源，未向本人核实。",
+          "preview": null
+        }
+      ],
+      "invitations": [
+        {
+          "id": "work",
+          "source_ref": "lin.work.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "collaboration",
+          "topics": [
+            "binaural-mix",
+            "plain-language"
+          ],
+          "detail": "这轮试听前愿意交换一次混音和文案编辑。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        },
+        {
+          "id": "ask",
+          "source_ref": "lin.ask.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "museum-wayfinding"
+          ],
+          "detail": "愿意线上请教一次回放测试方法，行业不限。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        },
+        {
+          "id": "old-friend",
+          "source_ref": "lin.old-friend.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "reconnection",
+          "topics": [
+            "booklet-reprint"
+          ],
+          "detail": "愿意和旧编辑线上核对一版图注。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        },
+        {
+          "id": "field",
+          "source_ref": "lin.field.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "peer_exchange",
+          "topics": [
+            "field-log"
+          ],
+          "detail": "愿找一位也在做记录卡的人换一页互校。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "qiao",
+      "version": "v1",
+      "policy": {
+        "source_ref": "qiao.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "audio",
+          "source_ref": "qiao.audio.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "skill",
+          "key": "binaural-mix",
+          "detail": "为剧场排过双耳声像，能交付左右方向的试听样带。",
+          "preview": "可以制作一版左右方位的试听样带。"
+        },
+        {
+          "id": "words",
+          "source_ref": "qiao.words.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "plain-language",
+          "detail": "社区声景课的说明页句子太长，正在找能实际改一版的人。",
+          "preview": "想把社区声景课的说明页改成易读短句。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "work",
+          "source_ref": "qiao.work.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "collaboration",
+          "topics": [
+            "binaural-mix",
+            "plain-language"
+          ],
+          "detail": "本月愿意拿一版混音交换一次说明页编辑。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "rong",
+      "version": "v1",
+      "policy": {
+        "source_ref": "rong.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "play",
+          "source_ref": "rong.play.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "help_offer",
+          "key": "radio-drama",
+          "detail": "剪广播剧时让没看剧本的人盲听回放，逐句记下角色位置的误判；愿意借出测试表并演示一次。",
+          "preview": "愿意用广播剧的盲听记录表演示怎样定位一句易误解的声音提示。",
+          "method": "blind-playback"
+        },
+        {
+          "id": "voice",
+          "source_ref": "rong.voice.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "perspective",
+          "key": "correction-right",
+          "detail": "做社区广播时发现播音人说错路名，听众往往没有入口纠正；已试过在节目末尾留纠错口。",
+          "preview": "想交流怎样让听众纠正公共播报中的错误。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "help",
+          "source_ref": "rong.help.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "advice",
+          "topics": [
+            "radio-drama"
+          ],
+          "detail": "想检验盲听表在剧场以外是否也有用，愿意拿半小时演示。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        },
+        {
+          "id": "debate",
+          "source_ref": "rong.debate.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "discussion",
+          "topics": [
+            "correction-right"
+          ],
+          "detail": "想听一种实际处理播报纠错的办法。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "chen",
+      "version": "v1",
+      "policy": {
+        "source_ref": "chen.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [
+          "collaboration"
+        ],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "voice",
+          "source_ref": "chen.voice.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "perspective",
+          "key": "correction-right",
+          "detail": "做公交调度时见过乘客指出临时绕行播报的错误，关心怎样把现场纠正送回调度台。",
+          "preview": "愿意分享一次乘客纠正公共播报的处理经验。"
+        },
+        {
+          "id": "sketch",
+          "source_ref": "chen.sketch.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "host",
+          "key": "street-sketch",
+          "detail": "组织过三次公共速写场，愿带初学者从画站牌的轮廓开始。",
+          "preview": "愿意在公开速写场带第一次画站牌的人入门。"
+        },
+        {
+          "id": "audio",
+          "source_ref": "chen.audio.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "skill",
+          "key": "binaural-mix",
+          "detail": "参与过车厢提示音的双耳混音测试。",
+          "preview": "做过提示音的双耳混音测试。"
+        },
+        {
+          "id": "words",
+          "source_ref": "chen.words.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "need",
+          "key": "plain-language",
+          "detail": "路线改道说明要改成易读短句，仍在找内部编辑。",
+          "preview": null
+        }
+      ],
+      "invitations": [
+        {
+          "id": "debate",
+          "source_ref": "chen.debate.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "discussion",
+          "topics": [
+            "correction-right"
+          ],
+          "detail": "愿意线上比较两种播报纠错办法。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        },
+        {
+          "id": "host",
+          "source_ref": "chen.host.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "exploration",
+          "topics": [
+            "street-sketch"
+          ],
+          "detail": "愿在城西公开速写场带一位初学者。",
+          "channel": "public-winter-sketch-morning",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "jiang",
+      "version": "v1",
+      "policy": {
+        "source_ref": "jiang.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": [],
+        "pause_new_through": "2026-12-15"
+      },
+      "facts": [
+        {
+          "id": "old",
+          "source_ref": "jiang.old.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "known",
+          "key": "lin",
+          "detail": "毕业时和林禾共同整理过口述史照片，后来联系少了。",
+          "preview": null
+        },
+        {
+          "id": "reprint",
+          "source_ref": "jiang.reprint.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "occasion",
+          "key": "booklet-reprint",
+          "detail": "刚收到那本小册的补印样张，想请当年的编辑核对手写图注。",
+          "preview": "想在旧刊补印时找老编辑核对手写图注。",
+          "expires": "2026-12-14"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "old-friend",
+          "source_ref": "jiang.old-friend.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "reconnection",
+          "topics": [
+            "booklet-reprint"
+          ],
+          "detail": "愿借新样张和原来的搭档通一次话。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "xu",
+      "version": "v1",
+      "policy": {
+        "source_ref": "xu.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "learn",
+          "source_ref": "xu.learn.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "explore",
+          "key": "street-sketch",
+          "detail": "一直做天文图像标注，第一次报名公共速写场，希望有人示范如何从轮廓起笔。",
+          "preview": "第一次参加公开速写，想学怎么画站牌轮廓。"
+        },
+        {
+          "id": "session",
+          "source_ref": "xu.session.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "activity",
+          "key": "winter-sketch",
+          "detail": "已经报名城西冬日速写的周末场次，愿找同场的人相互看草稿。",
+          "preview": "已报名冬日公开速写场，愿交换草稿。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "learn-invite",
+          "source_ref": "xu.learn-invite.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "exploration",
+          "topics": [
+            "street-sketch"
+          ],
+          "detail": "愿在已报名的场次跟带领者试画一张。",
+          "channel": "public-winter-sketch-morning",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        },
+        {
+          "id": "join",
+          "source_ref": "xu.join.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "activity",
+          "topics": [
+            "winter-sketch"
+          ],
+          "detail": "这轮周末公开速写愿意结伴。",
+          "channel": "public-winter-sketch-morning",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "han",
+      "version": "v1",
+      "policy": {
+        "source_ref": "han.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": [],
+        "pause_new_through": "2026-12-10"
+      },
+      "facts": [
+        {
+          "id": "session",
+          "source_ref": "han.session.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "activity",
+          "key": "winter-sketch",
+          "detail": "已登记同一轮冬日速写公开场，想用街景速写练习构图。",
+          "preview": "已登记冬日公开速写活动，想结伴练构图。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "join",
+          "source_ref": "han.join.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "activity",
+          "topics": [
+            "winter-sketch"
+          ],
+          "detail": "考核结束后愿意在已登记的公开场交换速写。",
+          "channel": "public-winter-sketch-morning",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "tao",
+      "version": "v1",
+      "policy": {
+        "source_ref": "tao.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "bird",
+          "source_ref": "tao.bird.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "role": "interest",
+          "key": "birding",
+          "detail": "整理邮票齿孔时常想起候鸟羽纹，周日偶尔去看水鸟。",
+          "preview": "偶尔看水鸟。"
+        }
+      ],
+      "invitations": [
+        {
+          "id": "field",
+          "source_ref": "tao.field.review",
+          "confirmed": true,
+          "confirmed_on": "2026-11-30",
+          "read": true,
+          "match": true,
+          "scene": "peer_exchange",
+          "topics": [
+            "field-log"
+          ],
+          "detail": "如果手上有要校的鸟类记录卡，愿与人换页互校。",
+          "channel": "remote",
+          "window": {
+            "start": "2026-12-01",
+            "end": "2026-12-20"
+          }
+        }
+      ]
+    },
+    {
+      "user_id": "yun",
+      "version": "v1",
+      "policy": {
+        "source_ref": "yun.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [
+        {
+          "id": "maybe",
+          "source_ref": "yun.maybe.review",
+          "confirmed": false,
+          "confirmed_on": null,
+          "read": true,
+          "match": true,
+          "role": "skill",
+          "key": "binaural-mix",
+          "detail": "摘要猜测可能懂混音，本人尚未确认。",
+          "preview": null
+        }
+      ],
+      "invitations": []
+    },
+    {
+      "user_id": "bei",
+      "version": "v1",
+      "policy": {
+        "source_ref": "bei.settings.v1",
+        "enabled": true,
+        "excluded_scenes": [],
+        "excluded_topics": [],
+        "blocked_users": []
+      },
+      "facts": [],
+      "invitations": []
+    }
+  ]
+}

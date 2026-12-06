@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Overlap",
+    "slug": "overlap-mobile",
+    "version": "1.0.0",
+    "scheme": "overlap",
+    "platforms": ["ios", "android"],
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF7F0",
+    "ios": { "bundleIdentifier": "app.overlap.mobile", "supportsTablet": false },
+    "android": { "package": "app.overlap.mobile", "softwareKeyboardLayoutMode": "resize", "allowBackup": false },
+    "plugins": ["expo-router", "expo-sqlite"]
+  }
+}
